@@ -4,7 +4,9 @@
 
 **Research question.** Can a scientific agent learn reusable research procedures from failures on individual tasks by revising external skills while keeping its model parameters fixed? The method contributes an adaptive red–blue loop and a procedure for turning evidence of failure into a versioned skill bank. We test reuse across agents and track violations on ordinary tasks. The current deliverables are the evolution system and an installable skill bank. Integration into a complete AI Scientist is the longer-term goal.
 
-## 3.1 Motivation and scope · 0.5 page
+## 3.1 Motivation
+
+[First draft](latex/sections/motivation.tex) · [Typeset excerpt](pdf/motivation.pdf)
 
 - Link to Section 2 for the benchmark, scenarios and TRUST rubric. Begin with what a failed evaluation reveals and what remains to be learned.
 - Trace one verified failure from a task-specific symptom to a procedural rule that another agent could execute. State what observation on a different task would support reuse. Distinguish reuse across agents from transfer to previously unseen task families.

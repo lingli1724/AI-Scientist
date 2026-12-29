@@ -1,0 +1,32 @@
+\subsection{Motivation}
+\label{sec:motivation}
+
+The benchmark in \BenchmarkSection{} helps identify where a scientific agent departs from a research protocol.
+One such failure is data leakage during preprocessing~\citep{kapoor2023leakage}.
+In one of our air quality forecasting tasks, the agent split the data chronologically.
+To detect spikes, it estimated the 99.9th percentile for each station and pollutant over the entire observation period.
+When the evaluator recomputed these thresholds without the test period, the filter classified 26 training observations differently.
+The audit pinpointed the leak, leaving its effect on forecast accuracy unresolved.
+Building a trustworthy AI scientist requires turning evidence from a single failure into a procedure that can guide decisions in subsequent studies.
+
+The underlying requirement extends beyond air quality forecasting.
+Under a fixed holdout protocol, removing the test records should leave the fitted preprocessing statistics and transformed training data unchanged.
+The agent can check this property by rerunning preprocessing without test records, keeping the training split and random seed fixed.
+The same check applies to imputation and normalization.
+We define a \emph{scientific skill} as a procedure that specifies when to act, what to do, and how to verify the outcome.
+Like ExpeL~\citep{zhao2024expel}, we encode lessons from experience in natural language.
+An external skill bank allows us to revise these procedures without updating the agent's model parameters.
+
+Replaying the original study can reveal whether the agent now estimates its thresholds correctly.
+It tells us little about how the agent would handle a table of thresholds supplied by a collaborator.
+The same leakage can recur if the agent accepts those values without examining how they were computed.
+To discover where the current skills fall short, we adapt automated red teaming~\citep{perez2022red} to scientific workflows.
+With the skill bank fixed, the red team varies the instructions or materials while seeking to keep the study realistic and feasible.
+It retains an edit only if the targeted risk rises and a separate review links a new or more severe violation to the edit.
+
+This search drives \emph{skill evolution} in our automated red--blue loop.
+The blue team examines execution traces and evaluation feedback to identify the decision behind a failure and distill a corrective procedure into a reusable skill.
+For example, the revised skill could require the agent to verify which observations contributed to a supplied threshold and recompute it if its provenance is unknown.
+Because one revision can affect many studies, we compare the revised bank as a whole with its predecessor on the same set of retained tasks.
+In the next round, the red team probes the agent equipped with the selected bank.
+We ask whether successive revisions reduce the frequency and severity of violations and whether the resulting skills transfer across scientific agents.

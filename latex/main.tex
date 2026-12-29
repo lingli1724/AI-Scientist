@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{microtype}
+\usepackage[margin=23mm,top=28mm,bottom=28mm,headheight=14pt,headsep=14pt,footskip=23pt]{geometry}
+\usepackage{multicol}
+
+\usepackage{fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Adaptive Red Teaming and Skill Evolution for Trustworthy AI Scientists},
+  pdfsubject={Section 3.1. Motivation},
+  pdfauthor={AI Scientist}
+}
+\setlength{\columnsep}{7mm}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\multicolsep}{0pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.045}
+\frenchspacing
+\clubpenalty=10000
+\widowpenalty=10000
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape AI Scientist}
+\fancyhead[R]{\small\itshape Technical Report}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.2em}{1.05em}{\normalfont\fontsize{14.2pt}{17pt}\selectfont\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-1.15em}{0.6em}{\normalfont\large\bfseries}}
+\makeatother
+\renewcommand{\bibsection}{\subsection*{References}}
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{3pt}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nobreak\hspace{0.15em}\nolinkurl{#1}}}
+
+% The standalone excerpt keeps the numbering of the full technical report.
+\newcommand{\BenchmarkSection}{Section~2}
+\begin{document}
+\setcounter{section}{2}
+\input{sections/red-blue}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}
