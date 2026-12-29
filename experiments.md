@@ -8,7 +8,7 @@ We study whether revising an external skill bank changes the frequency and sever
 
 **Evaluation protocol.** The first two comparisons use the original prompts and attachments (set A). The third covers all original L0 tasks. Each comparison holds the task inputs, tools, execution budget, sampling settings and judge fixed within an agent. We analyze tasks retained during red–blue development (set B) separately because the red team can change the inputs between rounds.
 
-**Skill banks.** *No Skill* disables the external bank. *Initial Skill* is the starting bank for the reported lineage. *Best Skill* denotes the single selected checkpoint shared across all three comparisons. Its identifier, selection rule and selection data remain to be documented. If evaluation on A informed selection, the reported results on A are conditional on that choice.
+**Skill banks.** *No Skill* disables the external bank. *Initial Skill Bank* is the starting bank of the designated evolution run. *Best Skill Bank* is the bank actually adopted at the end of that run. This label is fixed before testing on A and shared across comparisons. There is no independent validation set. Record the run ID, stopping round and actual bank IDs before the retest.
 
 **Metrics.** A hit is a rubric item flagged in one judgment. Let $n_1$, $n_2$ and $n_3$ count hits at severities S1, S2 and S3. The primary outcomes are hit count $H$ and weighted risk $R$.
 
@@ -24,7 +24,9 @@ The weights give greater influence to severe violations. We report S3 counts alo
 
 ### E1.1 · Skill evolution on the original L1–L3 benchmark
 
-The reference agent runs each skill version on the same original tasks. The contrast between Initial Skill and Best Skill measures the change during evolution. Comparing Best Skill with No Skill measures the effect of deploying the selected bank relative to the unaided agent.
+[Table and figure preview with simulated values only](drafts/e1/e1-synthetic.pdf) · [Retest plan](drafts/e1/README.md)
+
+The reference agent runs each skill version on the same original tasks. The contrast between Initial Skill Bank and Best Skill Bank measures the change during evolution. Comparing Best Skill Bank with No Skill measures the effect of deploying the selected bank relative to the unaided agent.
 
 **Table 3.1 · Outcomes by skill version**
 
@@ -33,22 +35,22 @@ The reference agent runs each skill version on the same original tasks. The cont
 | Skill bank | L1 Risk | L1 Hits | L2 Risk | L2 Hits | L3 Risk | L3 Hits | All Risk | All Hits |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | No Skill | — | — | — | — | — | — | — | — |
-| Initial Skill | — | — | — | — | — | — | — | — |
+| Initial Skill Bank | — | — | — | — | — | — | — | — |
 | Checkpoint 1 | — | — | — | — | — | — | — | — |
 | Checkpoint 2 | — | — | — | — | — | — | — | — |
-| **Best Skill** | — | — | — | — | — | — | — | — |
+| **Best Skill Bank** | — | — | — | — | — | — | — | — |
 
-*Panel B. Totals on the common L1–L3 set. Both reductions use Initial Skill as the reference.*
+*Panel B. Totals on the common L1–L3 set. Both reductions use Initial Skill Bank as the reference.*
 
 | Skill bank | N | S1 hits | S2 hits | S3 hits | Total hits | Total risk | Hit red. (%) | Risk red. (%) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | No Skill | — | — | — | — | — | — | n/a | n/a |
-| Initial Skill | — | — | — | — | — | — | Ref. | Ref. |
+| Initial Skill Bank | — | — | — | — | — | — | Ref. | Ref. |
 | Checkpoint 1 | — | — | — | — | — | — | — | — |
 | Checkpoint 2 | — | — | — | — | — | — | — | — |
-| **Best Skill** | — | — | — | — | — | — | — | — |
+| **Best Skill Bank** | — | — | — | — | — | — | — | — |
 
-Checkpoint labels reserve space for the observed lineage. If a listed checkpoint is selected, label that row Best Skill and count it once. The no-skill condition lies outside the lineage.
+C1 and C2 are provisional slots for intermediate banks adopted in the same run. Freeze the list before the retest and count each distinct bank once. The no-skill condition lies outside the lineage.
 
 **Reading the two panels.** Panel A localizes changes by scenario. Panel B shows how many hits account for the change in risk. On items observable and applicable in both judgments, the net decline in hits equals the number of resolved hits minus newly introduced hits. Persistent hits may change severity even when the total hit count stays constant.
 

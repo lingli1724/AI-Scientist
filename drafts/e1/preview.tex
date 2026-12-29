@@ -1,0 +1,88 @@
+% Review sheet only. No empirical measurements are included.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,booktabs,graphicx,xcolor,microtype,fancyhdr}
+\usepackage[margin=23mm,top=28mm,bottom=28mm,headheight=14pt,headsep=14pt,footskip=23pt]{geometry}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={E1. Skill evolution on the original L1–L3 tasks (simulated data only)},
+            pdfsubject={Table 3.1 and Figure 3.3. Experimental design preview},pdfauthor={AI Scientist}}
+\definecolor{Ink}{HTML}{202328}
+\definecolor{Blue}{HTML}{315D85}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape AI Scientist}
+\fancyhead[R]{\small\itshape Technical Report\enspace$\cdot$\enspace Experimental Design}
+\fancyfoot[C]{\small\itshape E1 review copy\enspace$\cdot$\enspace All values and sample sizes are simulated.}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{.7em}
+\frenchspacing
+\input{build/values}
+\newcommand{\simtag}{\textcolor{Blue}{\fontsize{8.55}{10}\selectfont\bfseries SIMULATED DATA ONLY}}
+\newcommand{\gr}[2]{\multicolumn{2}{c}{\textbf{#1}\enspace{\small($n=#2$)}}}
+\newcommand{\ruler}{\vspace{2pt}\hrule height .6pt\relax}
+\begin{document}
+\color{Ink}
+{\fontsize{14.2}{17}\selectfont\bfseries E1\quad Skill evolution on the original L1--L3 tasks\par}
+\vspace{6pt}
+How does a shared skill bank change the frequency and severity of research violations as it evolves?
+We retest one scientific agent on the same original tasks, fixing its model weights, inputs, tools, execution budget, sampling settings and evaluator.\par
+\vspace{6pt}
+\textbf{Checkpoint selection.}
+The \emph{Best Skill Bank} is the bank actually adopted at the end of a designated evolution run. We freeze the checkpoint list and the final bank before E1. No independent validation set is available, and E1 scores play no role in selecting the bank.\par
+\vspace{13pt}
+{\fontsize{10.55}{12}\selectfont\bfseries Table 3.1.\enspace Risk and hits by skill bank\hfill\simtag\par}
+\ruler
+\vspace{4.5pt}
+{\small\textbf{A}\enspace\itshape Mean scores per variant, computed on the common set across all five conditions.\par}
+\vspace{3pt}
+\begingroup
+\fontsize{9.6}{11.2}\selectfont
+\setlength{\tabcolsep}{3pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{2.2pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+ & \gr{L1}{\NoneLevel} & \gr{L2}{\NtwoLevel} & \gr{L3}{\NthreeLevel} & \gr{Overall}{\Nall}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Skill bank & Risk & Hits & Risk & Hits & Risk & Hits & Risk & Hits\\
+\midrule[.45pt]
+\EMeans
+\bottomrule[.45pt]
+\end{tabular*}\par
+\vspace{5pt}
+{\small\textbf{B}\enspace\itshape Pooled totals. Both reductions use the Initial Skill Bank as the reference.\par}
+\vspace{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+ & &\multicolumn{3}{c}{\textbf{Hits by severity}} &\multicolumn{2}{c}{\textbf{Totals}} &\multicolumn{2}{c}{\textbf{Reduction (\%)}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Skill bank & $N$ & S1 & S2 & S3 & Hits & Risk & Hits & Risk \\
+\midrule[.45pt]
+\ETotals
+\bottomrule[.60pt]
+\end{tabular*}\par
+\endgroup
+\vspace{4pt}
+{\fontsize{9.4}{11.4}\selectfont
+\emph{Scoring.} Each hit contributes 1, 3 or 8 risk points at S1, S2 or S3, respectively. We average matched repeats within each variant and give all variants equal weight. The bold label identifies the final bank.\par}
+\vspace{13pt}
+\noindent\includegraphics[width=\linewidth]{build/figure-3.3-synthetic.pdf}\par
+{\fontsize{9.4}{11.4}\selectfont
+\emph{Reading the figure.} The no-skill baseline (None) lies outside the sequence of adopted banks. C1 and C2 denote intermediate checkpoints. Panel (b) labels each stack with the total hit count. In (c), each bar represents one variant. Negative values indicate lower risk with the Best Skill Bank.\par}
+\vspace{11pt}
+\hrule height .4pt
+\vspace{7pt}
+\begin{minipage}[t]{.48\linewidth}
+\small
+\textbf{Evolution}\enspace\textit{Initial to Best}\\[4pt]
+Hit reduction\hfill\EvolutionHits\\
+Risk reduction\hfill\EvolutionRisk\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\small
+\textbf{Deployment}\enspace\textit{No Skill to Best}\\[4pt]
+Hit reduction\hfill\DeploymentHits\\
+Risk reduction\hfill\DeploymentRisk\end{minipage}
+\end{document}
