@@ -12,7 +12,9 @@
 - Trace one verified failure from a task-specific symptom to a procedural rule that another agent could execute. State what observation on a different task would support reuse. Distinguish reuse across agents from transfer to previously unseen task families.
 - Explain the asymmetry between searching for failures on individual task variants and editing a shared bank that affects many tasks.
 
-## 3.2 The red–blue loop · 1 page
+## 3.2 Overall Framework
+
+[First draft](latex/sections/overall-framework.tex) · [Sections 3.1–3.2](pdf/motivation-and-framework.pdf) · [Figure 3.1](latex/figures/skill-evolution.pdf)
 
 **Figure 3.1 · One round and its evaluation boundary.** Show the task batch, scientific agent, judge, red editor, attribution review and blue editor. Label what each role can inspect or change. Carry the retained task versions, selected bank and allowed memory into the next round. Distinguish evaluation on original benchmark variants from selection on retained tasks. Disclose any evaluation data used for checkpoint selection.
 

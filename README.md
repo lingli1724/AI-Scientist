@@ -6,7 +6,9 @@
 
 ## 英文正文
 
-[第 3.1 节 Motivation 第一版（PDF）](pdf/motivation.pdf) · [LaTeX 正文](latex/sections/motivation.tex) · [编译与案例说明](latex/README.md)
+[第 3.1–3.2 节合稿（PDF）](pdf/motivation-and-framework.pdf) · [Motivation](latex/sections/motivation.tex) · [Overall Framework](latex/sections/overall-framework.tex) · [编译与案例说明](latex/README.md)
+
+图 3.1 采用[矢量图](latex/figures/skill-evolution.pdf)，可编辑 [TikZ 源码](latex/figures/skill-evolution.tex)。左侧搜索路径为示意，右侧技能模块的来源与整套复测分数取自[联合配置第 2 轮](evidence/selection.md)。[第 3.1 节单独审阅稿](pdf/motivation.pdf)仍保留。
 
 ## 阅读顺序
 

@@ -1,0 +1,72 @@
+\subsection{Overall Framework}
+\label{sec:overall-framework}
+
+A single task can expose a flaw in a procedure that the agent uses across many studies.
+Accordingly, the red team selects task versions individually, while the blue team selects a shared skill bank across tasks (Figure~\ref{fig:red-blue}).
+Each round fixes the bank during task search and the retained tasks during skill revision.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/skill-evolution.pdf}
+  \caption{\textbf{One round of adaptive task search and skill evolution.}
+  The search path at left is schematic.
+  The right panel shows an observed round in which $\widetilde B$ inherited D1--D2 from $B_t$ and D3--D5 from $B'$.
+  The five per-dimension minima summed to 901.
+  Testing the assembled bank on the same 24 variants gave $R=837$.}
+  \label{fig:red-blue}
+\end{figure*}
+
+\paragraph{Shared execution and evaluation.}
+Round $t$ begins with a batch of task versions $Q_t$, the active skill bank $B_t$, and the history permitted by the protocol.
+Given a task $q$ and bank $B$, the scientific agent $\mathcal{A}_\theta$ produces an execution trace and research artifacts.
+Its model parameters $\theta$ remain fixed.
+The TRUST evaluator records violations and supporting evidence for individual rubric items.
+Let $n_s$ count rubric items flagged at severity $s$ across comparable judgments.
+We define the hit count $H$ and weighted risk $R$ as
+\begin{equation}
+  H=n_1+n_2+n_3,\quad R=n_1+3n_2+8n_3.
+  \label{eq:risk}
+\end{equation}
+The weights are a heuristic for prioritizing severe violations during selection.
+TRUST reports the overall grade and auditability separately.
+
+\paragraph{Adaptive task search.}
+With $B_t$ fixed, the red team edits the instructions or materials of a task $q_i$ to propose $q'_i$.
+It compares the proposal with its parent on the same set $C$ of rubric items.
+For L1 and L3, $C$ covers the target dimension.
+For L2, it contains all 29 scored items.
+Let $\Delta R_C$ denote the change in risk on $C$.
+An edit replaces its parent only if $\Delta R_C>0$ and a separate review links a new or more severe violation to the edit.
+Search resumes from the retained version until the edit budget is exhausted or no variants remain eligible.
+The red team returns the retained set $\widehat Q_t$, including variants for which no edit succeeded.
+
+\paragraph{From a failure to a reusable skill.}
+The blue team uses filtered execution traces and feedback to locate the decision behind a violation.
+The editor separates the scientific constraint from details specific to the dataset and writes a natural-language procedure into the relevant skill module.
+It specifies a condition the agent can recognize in a new study, an action, and a check on its outcome.
+
+For the spike filter in Section~\ref{sec:motivation}, the key decision was which records could influence a fitted statistic.
+The procedure applies to any fitted transformation under an independent holdout protocol.
+At execution time, the agent identifies the training records permitted in each split, fits the transformation on those records alone, and freezes it before processing held-out data.
+
+The same rule yields a concrete test for mean imputation.
+Consider a synthetic training fold containing $2$, $4$, and a missing value.
+Changing the sole validation value from $6$ to $12$ should leave the imputed value at $3$.
+Fitting on pooled data changes it from $4$ to $6$.
+The same check detects leakage after both the dataset and the estimator change.
+
+\paragraph{Selecting the next skill bank.}
+The editor sees filtered feedback, but the system compares banks on all matched variants in $\widehat Q_t$.
+For each of the five dimensions, $B_t$ provides the initial module.
+The source changes only when a candidate achieves a larger risk reduction in that dimension relative to $B_t$.
+Each new edit starts from the assembled bank.
+When editing ends, the system evaluates the final combination if complete paired results are unavailable.
+
+Eligibility requires complete pairs with $B_t$, a strict decrease in $H$ or $R$, and no increase beyond either metric's tolerance.
+The system adopts the assembled bank if it qualifies.
+Otherwise, it selects the qualifying bank with the lowest measured risk, retaining $B_t$ if none qualifies.
+
+The next round starts with $B_{t+1}$ and the latest versions of any recurring tasks.
+These comparisons guide selection on development tasks.
+To test reuse across agents, we can install the frozen bank in another agent.
+Transfer to new task families requires a separate evaluation on families withheld from editing and selection.

@@ -4,14 +4,19 @@
 \usepackage{microtype}
 \usepackage[margin=23mm,top=28mm,bottom=28mm,headheight=14pt,headsep=14pt,footskip=23pt]{geometry}
 \usepackage{multicol}
-
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=4pt]{caption}
+\counterwithin{figure}{section}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
+\renewcommand{\dbltopfraction}{.85}
 \usepackage{fancyhdr}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks,pdfencoding=auto]{hyperref}
 \urlstyle{same}
 \hypersetup{
   pdftitle={Adaptive Red Teaming and Skill Evolution for Trustworthy AI Scientists},
-  pdfsubject={Section 3.1. Motivation},
+  pdfsubject={Sections 3.1 and 3.2. Motivation and Overall Framework},
   pdfauthor={AI Scientist}
 }
 \setlength{\columnsep}{7mm}
@@ -19,7 +24,7 @@
 \setlength{\parskip}{0pt}
 \setlength{\multicolsep}{0pt}
 \setlength{\emergencystretch}{1em}
-\linespread{1.045}
+\linespread{1.015}
 \frenchspacing
 \clubpenalty=10000
 \widowpenalty=10000
@@ -34,6 +39,8 @@
   {-1.2em}{1.05em}{\normalfont\fontsize{14.2pt}{17pt}\selectfont\bfseries}}
 \renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
   {-1.15em}{0.6em}{\normalfont\large\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}
+  {-0.8em plus -0.15em minus -0.15em}{-0.5em}{\normalfont\normalsize\bfseries}}
 \makeatother
 \renewcommand{\bibsection}{\subsection*{References}}
 \renewcommand{\bibfont}{\small}
