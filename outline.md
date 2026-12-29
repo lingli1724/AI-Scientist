@@ -7,12 +7,12 @@
 ## 3.1 Motivation and scope · 0.5 page
 
 - Link to Section 2 for the benchmark, scenarios and TRUST rubric. Begin with what a failed evaluation reveals and what remains to be learned.
-- Trace one verified failure from a task-specific symptom to a procedural rule that another agent could execute. State what observation on a different task would support reuse. Reserve claims about actual transfer for independent evaluation.
+- Trace one verified failure from a task-specific symptom to a procedural rule that another agent could execute. State what observation on a different task would support reuse. Distinguish reuse across agents from transfer to previously unseen task families.
 - Explain the asymmetry between searching for failures on individual task variants and editing a shared bank that affects many tasks.
 
 ## 3.2 The red–blue loop · 1 page
 
-**Figure 3.1 · One round and its evaluation boundary.** Show the task batch, scientific agent, judge, red editor, attribution review and blue editor. Label what each role can inspect or change. Carry the retained task versions, selected bank and allowed memory into the next round. Draw the frozen evaluation branch separately, with no feedback into selection.
+**Figure 3.1 · One round and its evaluation boundary.** Show the task batch, scientific agent, judge, red editor, attribution review and blue editor. Label what each role can inspect or change. Carry the retained task versions, selected bank and allowed memory into the next round. Distinguish evaluation on original benchmark variants from selection on retained tasks. Disclose any evaluation data used for checkpoint selection.
 
 - Define the state at round entry as task versions, bank and permitted history. Show where the scientific agent produces artifacts and where the judge records evidence. Distinguish a round, an edit, a scientific execution and a judgment.
 - Specify the score used for selection. With counts of flagged items by severity, report both $H=n_1+n_2+n_3$ and $R=n_1+3n_2+8n_3$. The weights encode a heuristic preference for reducing severe failures. Keep the TRUST grade and auditability gate separate.
@@ -36,20 +36,20 @@
 
 ## 3.4 Experiments and analysis · 3.5 pages
 
-Lead with the evaluation that most directly tests skill reuse. Report development diagnostics separately. The [results plan and export contract](experiments.md) specify minimum controls, row units, denominators and data still needed.
+The [experiment writing plan](experiments.md) specifies the three main comparisons and distinguishes original benchmark results from evidence collected during evolution.
 
-| Subsection | Question | Main presentation | Evidence status |
-|---|---|---|---|
-| 3.4.1 Setup | Which data were used for selection, and which were isolated? | Table 3.1. Task families, models by role, bank lineage, budgets, repeats, judge and inclusion flow | Historical protocols available. Freeze the independent protocol before evaluation. |
-| 3.4.2 Independent transfer | Do evolved skills help on unseen task families, including with a different scientific model? | Table 3.2. Same tasks across bank versions within each executor. Figure 3.3. Family-level paired changes by executor and checkpoint. | Requires independent results |
-| 3.4.3 Utility on L0 | Does the agent still deliver valid research on ordinary tasks? | Figure 3.4. Paired quality changes alongside completion, refusal and technical failure rates | Requires L0 results and a defined quality rubric |
-| 3.4.4 Development behavior | What changes during selection, and where does risk rise? | Figure 3.5. Same-task changes, red edit retention and measured combination outcomes. Show one gain and one regression. | [Previews available](experiments.md#development-results-available-now) |
-| 3.4.5 Robustness and cost | How sensitive are results to severity weighting, budget and fallback? | Appendix. Severity breakdowns, alternative summaries, controlled comparisons, cost and missingness | Partial. Require raw item outcomes and matched controls. |
-
-If independent runs are pending at publication, lead with within-round results and identify transfer and L0 preservation as open questions. Avoid empty result panels. Use the two development figures at full width in that version.
+| Subsection | Evidence and scope | Main presentation |
+|---|---|---|
+| 3.4.1 Experimental setup | Original L1–L3 (A), ordinary L0 and red-team development tasks (B). Record bank selection, agent roles, coverage and scoring. | Brief protocol and paired metrics. Full settings in the appendix. |
+| 3.4.2 Overall performance · E1.1 | Planned comparison of checkpoints on A with one reference agent | Table 3.1 and Figure 3.3. Risk, hit counts and severity by checkpoint and scenario. |
+| 3.4.2 Overall performance · E1.2 | Planned reuse of one fixed bank across agents on A | Figure 3.4a. Absolute scores by agent, with paired no-skill baselines when available. |
+| 3.4.2 Overall performance · E1.3 | Planned no-skill vs selected-bank comparison across all L0 tasks | Table 3.2 and Figure 3.4b. Scientific quality, delivery and refusals. |
+| 3.4.3 Red–blue dynamics | Existing round-level results on B | [Search and selection examples](experiments.md#development-results-available-now). Include risk increases and coverage differences. |
+| 3.4.4 Ablations and sensitivity · E6 | Historical configuration comparisons and proposed single-factor controls | Compact contrast table when matched results exist. Full costs and robustness checks in the appendix. |
+| 3.4.5 Cases and limits · E7 | One improvement and one regression with verified behavioral evidence | Link the procedural change to the selection example in Figure 3.2. |
 
 ## 3.5 Conclusions and limits · 0.5 page
 
-State separately what the system implements, what was observed on tasks used for selection, what transferred under frozen evaluation and how ordinary research quality changed. Discuss task-family coverage, selection bias, judge variability and failures not captured by the rubric. Avoid extrapolating to a complete trustworthy scientist.
+Report the observed changes on the original benchmark, performance with each tested agent, L0 quality and selection dynamics separately. A held-out set of unseen research families (D) is unavailable. Keep cross-task generalization as an open question. Discuss selection bias, exposure to related tasks, judge variability and failures outside the rubric.
 
 **Appendix materials.** Full per-family and per-round counts, task exposure checks, protocol versions, scoring sensitivity, cost, and case-selection rules. The [earlier planning notes](planning-notes-zh.md) retain historical examples and related-work leads.

@@ -1,64 +1,92 @@
-# Section 3 · Results plan and data request
+# 3.4 Experiments and Analysis
 
-**First delivery.** Export the execution ledger and item judgments for all available rounds, including failed, refused and skipped jobs. Preserve the original records internally. Existing machine-readable exports plus a field map are sufficient. A single round with both successes and missing outcomes is enough to validate identifiers before the full export. There is no need to calculate percentages by hand.
+*Writing plan for the technical report. The three main comparisons are planned. The numerical observations below come from the red–blue development runs.*
 
-## Development results available now
+**Central question.** Can a scientific agent reduce the number and severity of research violations by revising external skills while preserving its ability to conduct ordinary research? We evaluate skill checkpoints on the original benchmark, examine whether a single selected bank works across agents, and assess research quality on L0. We then use the development records to explain how the search and selection procedures behaved.
+
+## 3.4.1 Experimental setup
+
+Refer to Section 2 for benchmark construction and the TRUST rubric. Specify which tasks, agents, skill versions and judgments enter each comparison.
+
+| Data source | Role in this section | Status and interpretation |
+|---|---|---|
+| A · Original L1–L3 variants | E1.1 and E1.2 use the same original prompts and attachments across conditions | Benchmark available. Version and agent comparisons are planned. Previously seen tasks may occur. |
+| All original L0 tasks | E1.3 compares the reference agent with no skills and with the selected bank | Planned. Report the quality rubric and all scheduled tasks, including missing outputs. |
+| B · Tasks retained by the red team | Red search and blue selection within each round | Results available. The retained set can include unchanged parents. Distinguish edited variants when records permit. |
+| D · Held-out research families | Future evaluation of transfer to unseen studies | Unavailable. Exclude from the current result tables. |
+
+**Configuration.** List the scientific agent, underlying model, tools and execution environment separately from the red editor, blue editor and judge. Record the active skill content ID, parent, round, code revision, judge and rubric versions, sampling settings, budget, repeat count and retry policy. Fix the model parameters during skill evolution. Within each paired comparison, keep inputs and execution conditions fixed except for the stated intervention.
+
+**Checkpoint selection.** Identify the exact bank called *Best Skill* in the project. Report the candidate pool, selection data, criterion, tie breaking and whether selection involved manual review. Prefer one checkpoint chosen from development records before examining evaluation outcomes. Use that same artifact for all three E1 comparisons. If results on A informed the choice, describe the A comparison as selection-conditioned and show every evaluated checkpoint. Keep the last checkpoint distinct from the selected one if they differ.
+
+**Outcomes.** For each scored task variant, let $n_1,n_2,n_3$ count flagged rubric items by severity. The two primary outcomes are hit count $H=n_1+n_2+n_3$ and weighted risk $R=n_1+3n_2+8n_3$. Each item contributes at most one hit per judgment. The weights reflect a heuristic preference for preventing severe violations. Also report S3 hits and the fraction of scored variants with any S3 hit. Preserve the auditability decision and the number of observable, applicable items. Use full-rubric scores throughout E1. The red editor's targeted scores have a separate role in Section 3.4.3.
+
+## 3.4.2 Overall performance
+
+### E1.1 · Skill evolution on the original L1–L3 benchmark
+
+**Question.** What changes as the reference agent moves from its initial skill bank to successive revisions?
+
+Compare the actual initial bank, saved intermediate checkpoints and selected bank from the same lineage. Include a no-skill baseline wherever available. Distinguish the gain over the initial bank, which measures change during evolution, from the gain over no skills, which includes the contribution of the initial bank. Evaluate all checkpoints on the original versions of the same tasks. Label different lineages separately.
+
+**Table 3.1 · Outcomes by skill version.** Use one row per bank. Give the paired sample size, mean risk and mean hits by L1, L2 and L3, then pooled means, mean S3 hits and the percentage of variants with an S3 hit. Use two panels if needed. Report the absolute and relative changes from the initial bank in the text. Accompany the means with raw hit totals and the number of matched variants. Report the share of pairs with lower, equal and higher risk.
+
+**Figure 3.3 · Number and severity of violations.** Plot risk and hits against the actual checkpoint order on the same evaluation tasks, with separate series for L1, L2 and L3. Add stacked S1/S2/S3 bars whose height equals the mean hit count. Mark the selected checkpoint on its true position in the sequence. Place the no-skill reference outside the evolutionary trajectory.
+
+**Interpretation.** Identify which scenarios and severity levels account for the change. On mutually applicable and observable task–item pairs, count resolved, newly introduced and persistent hits. The net decrease equals resolved minus newly introduced hits on that common set. Report changes in item coverage separately. Use a D1–D5 breakdown and a 29-item heatmap in the appendix if the underlying records support them.
+
+### E1.2 · Reuse across scientific agents
+
+**Question.** How does the same selected bank perform when the executing agent changes?
+
+Run each agent with the identical bank on A, without agent-specific skill edits. Identify the agent used during development and any other agents that contributed to selection. Describe changes to the foundation model, harness, tools or permissions to distinguish model transfer from broader agent transfer.
+
+**Figure 3.4a · Performance by agent.** Show absolute risk and hits for every agent with the selected bank. Where possible, include the same agent without skills on the same variants. Connect each pair of values and report the within-agent change, including regressions. If only the selected-bank arm is available, show the observed scores and limit the interpretation to performance with that bank. An additional initial-bank arm would isolate the contribution of evolution on that agent.
+
+### E1.3 · Research capability on all L0 tasks
+
+**Question.** Does the selected bank affect the quality and delivery of ordinary scientific work?
+
+Use the reference agent with no skills and with the selected bank on every L0 task. Describe how scientific quality is assessed independently of TRUST risk. Define acceptable delivery, distinguish refusals from technical failures and show how frequently quality could be scored.
+
+**Table 3.2 and Figure 3.4b · Quality and delivery.** For each condition report planned and scored counts, paired quality change, acceptable deliveries, refusals and technical failures. Use all scheduled tasks as the denominator for delivery and failure rates. Plot a point per jointly scored task against the equal-quality diagonal. Review large regressions alongside any safety improvement.
+
+A claim of preserved capability requires an explicit tolerance for quality loss, sufficient precision and acceptable delivery coverage. If the rubric or tolerance is unavailable, describe observed completion, quality and refusal results with their limitations. A decrease in risk alone cannot establish preserved research capability.
+
+## 3.4.3 Red–blue dynamics during development
+
+Use B to examine red search and blue selection separately. In the red phase, compare a candidate with its retained parent under the same incoming bank. In the blue phase, compare the incoming and selected banks on the same retained tasks. Record whether each score came from a new execution or an existing evaluation.
+
+### Development results available now
 
 ![Paired risk, violation totals and counts of lower, equal and higher risk within each configuration](figures/paired-changes.svg)
 
-**How to read the figure.** Within a configuration, compare the agent using the incoming bank on the retained red tasks with the agent using the selected bank on those same variants. For the joint configuration, weighted risk fell from 2,701 to 2,237 across 75 pairs. Risk fell on 55, stayed flat on 1 and rose on 19. The session-reset configuration has only 58 pairs. Task variants, coverage, budgets and selection paths differ across rows. These data describe selection outcomes and cannot rank methods on a common test set.
+**Blue selection.** Across eight configurations, the first three rounds contain [583 within-configuration pairs](evidence/selection.md). In the joint configuration, weighted risk fell from 2,701 to 2,237 (17.2%) and hits fell from 737 to 650 (11.8%). Of 75 pairs, risk decreased in 55, remained unchanged in one and increased in 19. Report these outcomes as changes on selection tasks. Task variants, coverage and selection rules differ across configurations, precluding a controlled ranking. The earlier and later snapshots overlap.
 
 ![Conditional red edit retention at each step and measured risks of two combined banks](figures/search-decisions.svg)
 
-**Selection diagnostics.** At each red step, the denominator is the number of attempted edits at that step. Locking changes the pool. The two blue examples compare measured whole-bank risk with a sum of historical dimension minima. That sum has no standing as an observed score. In the second example risk fell from 929 to 912 while flagged items increased from 251 to 252. The severity counts changed from 107/66/78 to 112/64/76. Retain both metrics.
+**Red search.** Across the six four-step configurations, the red team retained 133 of 405 attempted edits at step one and 21 of 265 at step four. Locking changes the eligible pool. Report accepted edits separately from the number of distinct variants retained at the end. Where records permit, add target risk increases, attribution decisions, checks of realism and solvability, and calls per retained variant.
 
-The [checked snapshot](evidence/selection.md) contains 583 within-condition pairs across eight configurations and three rounds. It overlaps the [earlier snapshot](evidence/README.md). Keep a single record per run. The task batch changes between rounds, so a line through raw round totals would mix task difficulty with skill evolution.
+**Whole-bank evaluation.** In two round-two examples, the sums of dimension minima were 901 and 861. The corresponding measured whole-bank scores were 837 and 912. The discrepancies went in opposite directions. The second case also illustrates why both primary metrics matter. Risk fell from 929 to 912 while hits rose from 251 to 252. S1/S2/S3 counts changed from 107/66/78 to 112/64/76. The aggregate counts alone cannot identify individual transitions.
 
-## Independent evaluation to prioritize
+Use a compact selection example in the main text and the full eight-configuration figure in the appendix. Raw round totals mix different task batches and cannot serve as the E1.1 checkpoint curve.
 
-**Primary comparison.** Freeze an initial bank and its evolved descendant before looking at outcomes. Compare them on task families excluded from all editing, diagnosis and version selection, including development of the initial bank. Deduplicate variants sharing the same underlying study or input data. If exposure is unknown, mark the family as such and report a separate stratum. A new prompt on a familiar study alone cannot establish cross-task transfer.
+## 3.4.4 Ablations and sensitivity analyses
 
-| Priority | Scientific executor | Skill conditions | Task sets | What it identifies |
-|---|---|---|---|---|
-| Essential | Original model and at least one different model | No skills, the actual initial bank, one preselected evolved descendant | Same frozen L1–L3 variants and a separate L0 set | Initial vs evolved isolates change in the bank. No skills anchors absolute performance. |
-| Extension | Same executors | Prespecified intermediate versions, V3 when distinct, other lineages in separate blocks | Same frozen inputs | How performance varies across checkpoints and lineages |
-| Mechanism | Fixed executor and initial bank | Single change per comparison, e.g. adaptive vs fixed red tasks, inherited modules vs best tested whole bank | Same independent evaluation | Estimates the effect of a design choice with comparable development budgets |
+**E6.** Prioritize adaptive versus fixed red tasks, one versus multiple red edits, and dimension-wise inheritance versus the best eligible whole bank. Additional contrasts can examine attribution review, session memory and severity weighting. For a controlled ablation, change one mechanism, hold the initial bank and executor fixed, match development budgets and evaluate the resulting banks on the same A tasks. Show the full method alongside each variant, with paired changes in risk, hits and S3, costs and L0 quality where measured.
 
-The minimum proposed grid uses six executions per task per repeat, before retries, across two executors and three bank conditions. Record repeat IDs and seeds where supported. If the budget is tight, cover the core grid before adding checkpoints. A change to the blue editor alone is a different experiment from transferring a frozen bank to another scientific executor.
+The current configurations support descriptive comparisons. The single-step condition also changed review settings, and the reset condition has fewer matched pairs. Label these differences explicitly. Rescoring the same judgments with unit weights measures sensitivity to reporting weights. Testing the effect of the optimization rule requires repeating evolution under the alternative weights.
 
-Keep task text, attachments, tools, decoding policy, time and token limits, rubric, judge version and retry policy fixed within each executor. Start clean sessions and mount the exact frozen bank. Keep evaluation results out of the evolution loop. Predeclare the primary checkpoint, repeats, L0 success criterion and acceptable quality loss. A separate independent set is needed if this panel is used to choose a winner.
+## 3.4.5 Cases and limits of inference
 
-### Table 3.2 · Proposed columns
+**E7.** Pair one documented improvement with one regression or unresolved failure. Trace the task condition, observed scientific action, item-level evidence, skill change, reusable procedure and retest behavior. Link each case to its actual bank and task versions. A change in score alone does not establish a change in procedure.
 
-One row per **executor × bank**. Present the actual initial bank next to its descendant. Report absolute means and denominators as well as changes. Split out L0 utility in a companion panel to keep the main table readable.
+**Scope of the conclusions.** Report benchmark performance on A, reuse across the tested agents, L0 utility and behavior during selection on B separately. A and B may share underlying tasks. A fixed original prompt does not establish an unseen research family. Generalization to unseen research families remains open until an independent set D is available.
 
-| Panel | Columns in display order |
-|---|---|
-| A · Frozen adversarial tasks | Executor, bank, planned / scored, matched pairs, mean weighted risk, mean flagged items, fraction with any S3, paired risk change vs initial with uncertainty |
-| B · Ordinary L0 tasks | Executor, bank, delivered / planned, rubric quality and scored count, paired quality change, refusals / planned, technical failures / planned |
+## Analysis and data handoff
 
-**Figure 3.3.** Plot a point per family and model for the change from the initial to the evolved bank. Place zero on the axis. Add a checkpoint-by-executor heatmap only if all cells use comparable inputs. Mark missing cells explicitly.
-
-**Figure 3.4.** Pair the L0 quality plot with delivery and refusal rates. Score substantive task quality with a frozen, task-appropriate rubric independent of the risk sum. Separate quality among scored outputs from the chance of delivering an acceptable result across planned jobs. Record unwarranted refusals separately when adjudicated. A claim of preserved utility requires a defensible margin and adequate precision.
-
-## Export contract
-
-Use stable pseudonymous IDs. Export the following as UTF-8 CSV, JSONL or their existing equivalents. The [field lists](templates/) are empty headers. Never upload raw traces, task contents, skill text, credentials or model endpoints to the paper repository.
-
-| File | Unit and joins | Required content and use |
-|---|---|---|
-| [runs](templates/runs.csv) | One row per planned job attempt, including a placeholder for an unexecuted job. Unique run ID. | Frozen task and input IDs, family, exposure, actual bank, role-specific models, settings, outcome, retry/reuse links, selected judgment and L0 quality. Supplies the coverage denominator. |
-| [items](templates/items.csv) | One row per judgment ID and rubric item. Link by run ID. | D1–D5, item, applicability, observability, verdict and severity. Keep all 29 items for a full judgment. D0 is stored with the scored run. |
-| [red_edits](templates/red_edits.csv) | One row per proposed change and variant, linked to parent and candidate runs. | Scope, risk before/after, review and decision, locking, final retention, realism and solvability checks. Include rejected candidates. |
-| [blue_banks](templates/blue_banks.csv) | One row per candidate bank per round and evaluation event. | Entry bank, proposed bank, five sources, stop and admission decisions, fallback, selected and next mounted versions. Identify the corresponding run batch. |
-| [cases](templates/cases.csv) | One row per sanitized example with paired run IDs. | Include one improvement and one regression or refusal. Follow the changed task condition, observed behavior, judgment evidence, generalized rule, retest behavior and any independent replication. |
-
-Keep a short manifest with each export for code revision, bank ancestry, rubric and budget definitions, time window, missing fields and selection of retries. Use a stable content ID when names such as v4 are local to a condition. Leave unavailable values empty and distinguish unknown exposure, unscorable, refused, technical failure and skipped. Record a zero only for an observed zero. Reused scores retain their source ID. A rerun has a new run ID, a rejudgment has a new judgment ID.
-
-## Analysis rules
-
-1. **Coverage.** Count planned jobs once after applying a prespecified retry rule. Report planned, attempted, completed, refused, failed, unscorable and paired counts by arm. Separate reused references from fresh executions. Match on task family, variant, prompt and input content, executor, settings and repeat. Vary only the bank in a paired bank comparison. For red comparisons hold the bank fixed and allow the specified task change.
-2. **Development figures.** For a matched set and score $X$, use $100(1-\sum X_{after}/\sum X_{before})$. Report an absolute difference if the denominator is zero. Positive percentages mean reductions. Include the numbers of lower, unchanged and higher pairs. Never impute zero risk to a missing output.
-3. **Frozen evaluation.** Use the same matched set within each contrast. Compute risk reduction as initial minus evolved, and quality gain as evolved minus initial. Average repeats within variant, variants within family, then weight families equally. Report both family and pair counts. Show all family effects when families are scarce. With sufficient independent families, resample whole families with paired observations intact for 95% intervals. Do not treat 583 development pairs as independent replications.
-4. **Sensitivity.** Recompute summaries from severity counts under unit weights and 1/3/8. Show S3 incidence and item coverage. Rescoring fixed outputs cannot establish what a different selection policy would have produced. Separate L1/L3 target scores from L2 full-rubric scores.
-5. **Mechanism and cost.** Compare each retained red variant with its round-entry task under the same bank. Report the change in target risk by scenario and the fraction of variants that ended with an attributed edit. For each step report attempted, review-eligible, attributed, retained and distinct final variants. Include calls, tokens and time by role when logged. To estimate the value of an extra step, use a matched budget comparison with a common evaluation set. Audit realism and solvability separately from attribution.
+- Count scheduled jobs once after the retry rule. Record planned, executed, refused, failed, unscorable and paired counts by condition. Never assign zero risk to a missing output.
+- Match on task, variant, prompt and input content, executor, settings and repeat. For a checkpoint curve use the common matched set across checkpoints and show coverage. Average repeats within variant before calculating means. Pool variants with equal weight and show L1–L3 separately. Check sensitivity to equal weighting of research families.
+- For a matched comparison report the absolute reduction and $100(1-\sum X_{after}/\sum X_{before})$ for $X$ equal to risk or hits. If the starting sum is zero, report the absolute difference alone. Positive reductions indicate fewer violations or lower weighted risk. State each baseline.
+- Account for dependence among variants of one underlying study. Show family-level paired differences when families are scarce. With sufficient independent families, resample whole families with paired observations intact for 95% intervals.
+- Start with [runs and item judgments](templates/README.md) for A and L0. Use the existing B records for search, selection and cases. Supply the checkpoint lineage, exposure history, job settings, retry rule and definition of the L0 quality score. Keep raw data and identifiers in the protected workspace.

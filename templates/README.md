@@ -2,6 +2,12 @@
 
 These header-only CSVs describe the data needed for [Section 3](../experiments.md). An existing export with equivalent fields and a short mapping is fine. Keep populated files in the protected research workspace. The paper repository contains only empty templates and approved aggregates.
 
+## Current evaluation scope
+
+Export the original L1–L3 benchmark (A) for checkpoint comparisons and reuse across agents, and all ordinary tasks (L0) for no skills versus the selected bank. Keep red-team development records (B) in a separate export or tag them using `split`. There is no held-out dataset D in this delivery. Do not assign “unseen” based solely on the use of the original prompt.
+
+Document the selected bank ID and the score or decision used to choose it. Record each agent configuration, including the harness and tools. Preserve no-skill comparison runs for every agent where available. Label unmatched agents as such.
+
 ## First delivery
 
 1. **runs.csv** includes the full schedule, including unexecuted jobs. Assign a stable job ID to each intended execution and a new run ID to each attempt. Mark the attempt retained under the retry rule in `used_for_analysis`. Preserve the source run ID for reused results. Use a new job ID for a planned repeat. Group runs testing the same bank in a round and stage with `run_batch_id`.
@@ -10,7 +16,7 @@ These header-only CSVs describe the data needed for [Section 3](../experiments.m
 | Field group | Interpretation |
 |---|---|
 | condition, round, phase, selection_rule | Distinguish initialization, red reference/candidate/final, blue trial/combination/final and independent tests. Record the actual round rule. |
-| split, exposure_status | Separate development, independent adversarial and ordinary L0 panels. Mark family exposure to bank development as seen, unseen or unknown. |
+| split, exposure_status | Use original_L123, development_red and ordinary_L0 to label A, B and L0. Mark family exposure to bank development as seen, unseen or unknown. |
 | family_id, task_id, variant_id, prompt_id, inputs_id | Track the underlying study, task, scenario, exact text and all attachments independently using stable IDs. |
 | executor_id, red_editor_id, blue_editor_id, judge_id | Record the model for each role separately. Use a controlled mapping for aliases. |
 | settings_id, rubric_id | Resolve via the manifest to the execution limits, decoding policy, tool access and evaluation rubric. |
