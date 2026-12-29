@@ -1,0 +1,101 @@
+\paragraph{Choosing a source for each dimension.}
+Let $P_k$ index the common set of valid task pairs at step $k$, and let $r_{id}(X)$ be the risk on dimension $d$ for retained variant $i$ under bank $X$.
+For each comparable bank--dimension pair $(j,d)$, compute
+\begin{equation}
+  G_{jd}^{[k]}=\sum_{i\in P_k}
+    \big[r_{id}(X_0)-r_{id}(X_j)\big].
+  \label{eq:gain}
+\end{equation}
+If exclusions change $P_k$, recompute historical gains on the new set.
+An empty set requires manual review.
+Missing scores, inconsistent applicability or no comparable observations freeze the affected dimension.
+
+Let $U_k$ contain the unfrozen dimensions and $J_{kd}$ the valid source indices for $d$ at step $k$. $E_k$ governs editing permissions, while $U_k$ governs comparisons.
+Initialize all sources at $m_{0d}=0$.
+The update is
+\begin{equation}
+  m_{kd}=
+  \begin{cases}
+    \min\!\left(\underset{j\in J_{kd}}{\arg\max}\,G_{jd}^{[k]}\right),& d\in U_k,\\
+    m_{k-1,d},& d\notin U_k.
+  \end{cases}
+  \label{eq:source}
+\end{equation}
+The reference $X_0$ belongs to every valid source set and has zero gain.
+Ties favor the earliest tested source, so an edit must exceed the previous best gain to displace it.
+The system copies the corresponding module from each source,
+\begin{equation}
+  Z_k[d]=X_{m_{kd}}[d],\qquad d=1,\ldots,5.
+  \label{eq:assemble}
+\end{equation}
+It reuses an existing version identifier when the assembled content matches a previous bank.
+The next edit can start from $Z_k$ before the system has tested that particular combination.
+
+\paragraph{Stopping the search.}
+For any bank $X$, let $\Delta_R(X)=R(X)-R(X_0)$ and define $\Delta_H$ analogously on the same pairs.
+Define $I(X)$ to hold if $\Delta_R(X)<0$ or $\Delta_H(X)<0$.
+For a fully evaluated candidate, the early stopping criterion is
+\begin{equation}
+  I(X_k)\ \land\
+  \sum_{d\in U_k}\mathbf{1}\{G_{kd}^{[k]}>0\}\geq 3.
+  \label{eq:stop}
+\end{equation}
+All three gains must occur in the same trial.
+A dimension can count toward stopping even if an earlier source performed better.
+Editing also ends at the budget limit or when no modules remain open.
+
+\begin{procedure}{alg:blue}{Skill evolution by dimension-wise inheritance}
+\textbf{Input}\quad $\widehat Q_t,B_t,F_0$, budget $K_B$, limits $\delta_R,\delta_H$.\par
+\aline{$X_0\gets B_t$, $Z\gets X_0$, $m_d\gets 0$ for all $d$}
+\aline{$L\gets$ reference results on $\widehat Q_t$ under $X_0$}
+\aline{\kw{for} $k=1,\ldots,K_B$ \kw{do}}
+\aline[1]{\kw{if} $E_k=\varnothing$ \kw{then break}}
+\aline[1]{$X_k\gets\fn{Edit}(Z,F_{k-1},E_k)$}
+\aline[1]{Append $\fn{Evaluate}(\widehat Q_t,X_k)$ to $L$}
+\aline[1]{$P_k,U_k\gets\fn{Match}(L)$}
+\aline[1]{\kw{if} $P_k=\varnothing$ \kw{then return} \textsc{Review}}
+\aline[1]{Recompute gains on $P_k$ via (\ref{eq:gain})}
+\aline[1]{Update $m_d$ for $d\in U_k$ via (\ref{eq:source})}
+\aline[1]{$Z\gets\fn{Assemble}(X_0,\ldots,X_k,m)$}
+\aline[1]{\kw{if} $X_k$ is complete and satisfies (\ref{eq:stop}) \kw{then break}}
+\aline[1]{$F_k\gets\fn{Filter}(L)$}
+\aline{\kw{if} $Z\neq X_0$ and $Z$ lacks complete results \kw{then}}
+\aline[1]{Append $\fn{Evaluate}(\widehat Q_t,Z)$ to $L$}
+\aline{$P\gets\fn{FinalPairs}(L)$}
+\aline{\kw{if} $P=\varnothing$ \kw{then return} \textsc{Review}}
+\aline{$\mathcal F\gets$ eligible banks on $P$ via (\ref{eq:eligibility})}
+\aline{\kw{if} $Z\in\mathcal F$ \kw{then return} $Z$}
+\aline{\kw{if} $\mathcal F=\varnothing$ \kw{then return} $X_0$}
+\aline{\kw{return} earliest bank minimizing $R$ in $\mathcal F$}
+\end{procedure}
+
+\paragraph{Validating the complete bank.}
+A gain in (\ref{eq:gain}) measures performance with an entire bank.
+It cannot isolate an individual module's effect.
+We therefore evaluate the final assembly $Z$ on the retained tasks whenever complete paired results for it are unavailable.
+For any bank $X$ with complete results on the final common pairs, eligibility requires
+\begin{equation}
+X\in\mathcal F\iff
+\begin{cases}
+  I(X)\text{ holds},\\
+  \Delta_R(X)\leq\delta_R,\\
+  \Delta_H(X)\leq\delta_H.
+\end{cases}
+\label{eq:eligibility}
+\end{equation}
+Here $\delta_R$ and $\delta_H$ bound increases in risk points and hits, respectively.
+The bounds apply to totals over matched variants.
+\paragraph{Choosing the next reference.}
+Let $X^\star$ denote the earliest bank attaining the smallest $R$ in $\mathcal F$ when this set is nonempty.
+Algorithm~\ref{alg:blue} returns
+\begin{equation}
+ B_{t+1}=
+ \begin{cases}
+    Z, & Z\in\mathcal F,\\
+    X^\star, & Z\notin\mathcal F,\ \mathcal F\ne\varnothing,\\
+    X_0, & \mathcal F=\varnothing.
+ \end{cases}
+ \label{eq:nextbank}
+\end{equation}
+An eligible assembly takes precedence even if another candidate has lower measured risk.
+If the system keeps $X_0$, it reuses the reference results.

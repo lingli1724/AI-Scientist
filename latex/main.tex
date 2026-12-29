@@ -1,6 +1,8 @@
+\RequirePackage{fix-cm}
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{newtxtext}
+\usepackage{amsmath,amssymb}
 \usepackage{microtype}
 \usepackage[margin=23mm,top=28mm,bottom=28mm,headheight=14pt,headsep=14pt,footskip=23pt]{geometry}
 \usepackage{multicol}
@@ -16,7 +18,7 @@
 \urlstyle{same}
 \hypersetup{
   pdftitle={Adaptive Red Teaming and Skill Evolution for Trustworthy AI Scientists},
-  pdfsubject={Sections 3.1 and 3.2. Motivation and Overall Framework},
+  pdfsubject={Sections 3.1--3.3. Motivation, overall framework and red-blue iteration algorithms},
   pdfauthor={AI Scientist}
 }
 \setlength{\columnsep}{7mm}
@@ -39,9 +41,12 @@
   {-1.2em}{1.05em}{\normalfont\fontsize{14.2pt}{17pt}\selectfont\bfseries}}
 \renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
   {-1.15em}{0.6em}{\normalfont\large\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}
+  {-1em plus -.2em minus -.1em}{.45em}{\normalfont\normalsize\bfseries}}
 \renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}
   {-0.8em plus -0.15em minus -0.15em}{-0.5em}{\normalfont\normalsize\bfseries}}
 \makeatother
+\input{algorithm-style}
 \renewcommand{\bibsection}{\subsection*{References}}
 \renewcommand{\bibfont}{\small}
 \setlength{\bibsep}{3pt}

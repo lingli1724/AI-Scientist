@@ -21,22 +21,21 @@
 - Define the state at round entry as task versions, bank and permitted history. Show where the scientific agent produces artifacts and where the judge records evidence. Distinguish a round, an edit, a scientific execution and a judgment.
 - Specify the score used for selection. With counts of flagged items by severity, report both $H=n_1+n_2+n_3$ and $R=n_1+3n_2+8n_3$. The weights encode a heuristic preference for reducing severe failures. Keep the TRUST grade and auditability gate separate.
 
-## 3.3 Adaptive task search and skill evolution · 2.5 pages
+## 3.3 Adaptive Red–Blue Skill Evolution
 
-### 3.3.1 Red team · Finding failures of the current agent
+[Sections 3.1–3.3](pdf/red-blue-skill-evolution.pdf) · [Figure 3.2](latex/figures/skill-inheritance.pdf)
 
-**Algorithm 1.** Freeze the active bank within a round. Search for changes that expose weaknesses of the agent using that bank. Harder tasks are a means of probing those weaknesses. Specify realism and solvability as design constraints and report how each was checked. Broader risk coverage is a possible by-product. The current acceptance rule does not reward novelty explicitly.
+### 3.3.1 Attribution-Guided Task Search
 
-- Compare each candidate with its retained parent on the target dimension for L1/L3 and the full rubric for L2. Separate strict increases in target risk, item-level attribution review, retention and locking.
-- Document how an accepted change can later be superseded. Attribute decisions to the review procedure and describe the limits of causal interpretation.
+[Algorithm 1](latex/sections/iteration.tex) compares each proposal with its retained parent under the same bank. A strict risk increase and an item-level attribution decision govern acceptance. Closure stops further edits while preserving the retained task for paired evaluation.
 
-### 3.3.2 Blue team · From individual failures to reusable procedures
+### 3.3.2 Dimension-Wise Skill Inheritance
 
-**Algorithm 2.** Show how visible evidence informs diagnosis, removal of task-specific detail and revision of procedures across the five dimensions. Specify the scope of the editor's memory, the allowed edits and the information withheld from it. Show the trigger, action and verification step of a real skill change.
+[Algorithm 2](latex/sections/blue-selection.tex) distinguishes the fixed reference, the measured candidate and the assembly used for the next edit. It defines sources on a common set of pairs, handles frozen dimensions and separates early stopping from adoption.
 
-- For the current inheritance path, compare tested candidates with the round-entry bank on matched examples, choose module sources by dimension and evaluate the combined bank. Distinguish early stopping, eligibility for adoption, fallback and actual use in the next round.
-- **Figure 3.2 · Skill provenance.** Follow one [verified round](evidence/selection.md) from v2 through v3 to v4. Show why a candidate can trigger stopping yet fail adoption. Pair module lineage with a sanitized example of the change in scientific behavior when available.
-- Place legacy retesting, transition rounds and free exploration in a protocol appendix. Report the actual path used per round. See the [implementation notes](protocol.md).
+[Worked examples](latex/sections/selection-example.tex) compare joint and enhanced-prompt runs. In Figure 3.1, v3 stops editing but does not qualify. In Figure 3.2, v9 qualifies but does not stop editing. Figure 3.2 reconstructs the four-step source history using the recorded risks. The two runs have separate version identifiers.
+
+Legacy retesting, transition rounds and free exploration belong in a protocol appendix. See the [implementation notes](protocol.md).
 
 ## 3.4 Experiments and analysis · 3.5 pages
 

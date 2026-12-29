@@ -6,9 +6,13 @@
 
 ## 英文正文
 
-[第 3.1–3.2 节合稿（PDF）](pdf/motivation-and-framework.pdf) · [Motivation](latex/sections/motivation.tex) · [Overall Framework](latex/sections/overall-framework.tex) · [编译与案例说明](latex/README.md)
+[第 3.1–3.3 节英文合稿（PDF）](pdf/red-blue-skill-evolution.pdf) · [编译与证据说明](latex/README.md)
 
-图 3.1 采用[矢量图](latex/figures/skill-evolution.pdf)，可编辑 [TikZ 源码](latex/figures/skill-evolution.tex)。左侧搜索路径为示意，右侧技能模块的来源与整套复测分数取自[联合配置第 2 轮](evidence/selection.md)。[第 3.1 节单独审阅稿](pdf/motivation.pdf)仍保留。
+- [3.1 Motivation](latex/sections/motivation.tex) 从科研失误引出可复用技能。
+- [3.2 Overall Framework](latex/sections/overall-framework.tex) 用[图 3.1](latex/figures/skill-evolution.pdf)介绍整轮红蓝对抗。
+- [3.3 Adaptive Red–Blue Skill Evolution](latex/sections/iteration.tex) 给出红方归因审查、[蓝方分维继承与整版选版](latex/sections/blue-selection.tex)和[两组实测案例](latex/sections/selection-example.tex)。[图 3.2](latex/figures/skill-inheritance.pdf)用增强提示配置第 2 轮的分维成绩重建四步继承路径。图中的 v12 使用整套复测成绩。
+
+两张图均附 TikZ 源码。数值和适用条件见[选版记录](evidence/selection.md)。保留了[第 3.1 节](pdf/motivation.pdf)和[第 3.1–3.2 节](pdf/motivation-and-framework.pdf)的早期审阅稿。
 
 ## 阅读顺序
 

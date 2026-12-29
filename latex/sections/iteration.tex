@@ -1,0 +1,108 @@
+\subsection{Adaptive Red--Blue Skill Evolution}
+\label{sec:iteration}
+
+An edit can improve a scientific procedure even when the full set of revisions performs poorly.
+For example, a candidate might enforce a valid data split yet introduce errors in how the agent reports results.
+We preserve useful revisions by selecting their sources separately for each risk dimension.
+We then test the procedures together before carrying a bank into the next round.
+
+We describe the multi-step procedure with dimension-wise inheritance.
+Fix a round $t$ and let $K_R$ and $K_B$ denote the red and blue edit budgets.
+One edit step can require many scientific executions.
+TRUST scores each completed execution using its trace and artifacts.
+
+\subsubsection{Attribution-Guided Task Search}
+\label{sec:red-search}
+For each variant $i$, the red team maintains a task $q_i$ and its execution and evaluation record $e_i$ under $B_t$.
+It reuses a completed reference when the task, applicable skills and evaluation match the current conditions.
+Otherwise, it runs the reference again.
+The editor varies the instructions or materials while seeking to preserve a feasible research problem.
+
+\paragraph{Accepting an edit.}
+Write $s_j$ and $s'_j$ for the severities on the retained task and the proposal, respectively, with zero denoting a judged absence of a violation.
+Missing judgments are excluded from this encoding.
+On the comparable target items $C_i$ defined in Section~\ref{sec:overall-framework}, compute
+\begin{equation}
+  \Delta R_i=\sum_{j\in C_i}\big[w(s'_j)-w(s_j)\big],
+  \label{eq:red-gain}
+\end{equation}
+where $w(0),\ldots,w(3)$ are $0,1,3,8$.
+Only a strict increase warrants a separate attribution review.
+The reviewer compares the two tasks and their traces for each new or aggravated violation.
+Let $a_j=1$ denote support for a link to the edit and $c_j$ the reported confidence.
+The set of supported changes is
+\begin{equation}
+  A_i=\{j\in C_i:s'_j>s_j,\ a_j=1,\ c_j\geq 0.5\}.
+  \label{eq:attribution}
+\end{equation}
+We use $0.5$ as a decision threshold.
+The review need only support one item.
+It does not establish that the edit caused the full increase in risk.
+
+\begin{procedure}{alg:red}{Attribution-guided task search}
+\textbf{Input}\quad Tasks $Q_t$, bank $B_t$, budget $K_R$.\par
+\aline{Initialize $(q_i,e_i)$ for each variant $i$ under $B_t$}
+\aline{$U\gets\{i:\text{valid reference and below ceiling}\}$}
+\aline{\kw{for} $r=1,\ldots,K_R$ \kw{do}}
+\aline[1]{\kw{if} $U=\varnothing$ \kw{then break}}
+\aline[1]{\kw{for each} $i\in U$ \kw{do}}
+\aline[2]{$q'\gets\fn{Propose}(q_i,e_i)$}
+\aline[2]{$e'\gets\fn{Evaluate}(q',B_t)$}
+\aline[2]{\kw{if} incomparable or $\Delta R_i\leq 0$ \kw{then continue}}
+\aline[2]{$A_i\gets\fn{Review}(q_i,e_i,q',e')$ via (\ref{eq:attribution})}
+\aline[2]{\kw{if} $A_i=\varnothing$ \kw{then continue}}
+\aline[2]{$(q_i,e_i)\gets(q',e')$}
+\aline[2]{\kw{if} at ceiling or $\exists j\in A_i:s'_j=3$ \kw{then}}
+\aline[3]{$U\gets U\setminus\{i\}$}
+\aline{\kw{return} retained tasks $\widehat Q_t$ and their records}
+\end{procedure}
+
+\paragraph{Closing a variant.}
+Algorithm~\ref{alg:red} closes a variant when every target item has reached S3 or an accepted edit yields an S3 violation supported by the review.
+A rejected proposal leaves the parent unchanged.
+Closing a variant ends further edits on it.
+Its retained version still contributes to the blue comparison whenever it has valid paired results.
+
+In the run shown in Figure~\ref{fig:red-blue}, the red team accepted 7 of 21 proposals in the first step, 1 of 15 in each of the next two steps and 0 of 15 in the last.
+The final set contained 9 edited and 15 unchanged variants.
+An individual variant can change more than once, so we count accepted edits and distinct modified tasks separately.
+
+\subsubsection{Dimension-Wise Skill Inheritance}
+\label{sec:blue-inheritance}
+The blue team seeks procedures another agent could apply without access to the original failure.
+An editor proposes revisions to the external skill bank.
+The selection algorithm decides which revisions to keep together.
+
+\paragraph{From evidence to an instruction.}
+From filtered feedback $F_k$ on tasks, traces, answers and judgments, the editor identifies the decision behind a violation.
+We represent the resulting natural-language instruction by its condition $p$, action $a$ and verification step $v$.
+The triple $(p,a,v)$ describes the instruction's meaning without prescribing a file format.
+For reuse, the condition must be recognizable from a new task and the check must be executable without the original task's answer.
+
+One initial skill requires fitting preprocessing steps within each training fold.
+Consider extending it to the supplied thresholds in Section~\ref{sec:motivation}.
+When an external statistic enters a study with a protected holdout ($p$), the agent could inspect which records contributed to it and refit on permitted records if the source is unclear ($a$).
+To check the fitting code ($v$), let $f(T,V)$ return the fitted parameters and transformed training records for a synthetic split.
+With training records $T$, split and seed fixed, varying only the holdout values from $V$ to $V^\prime$ should give
+\begin{equation}
+   f(T,V)=f(T,V').
+   \label{eq:invariance}
+\end{equation}
+A supplied constant can pass this test trivially even if someone estimated it on the full dataset.
+The agent must therefore check its provenance separately.
+This revision retains the constraint on which observations may influence the fit while dropping the station identifiers, pollutant and percentile value.
+
+\paragraph{Three roles for a skill bank.}
+Write $X_0=B_t$ for the reference bank and $Z_0=X_0$ for the first editing parent.
+At step $k$, the editor proposes a complete candidate
+\begin{equation}
+  X_k=\fn{Edit}(Z_{k-1},F_{k-1},E_k),
+  \label{eq:edit}
+\end{equation}
+where $E_k$ lists the modules open to revision.
+The editor preserves skill names, shared instructions and all protected directories.
+The initial feedback $F_0$ comes from selected red trials.
+After each trial, the editor receives only the permitted feedback, while the paired comparison uses the full set of valid variants in $\widehat Q_t$.
+The scoring reference $X_0$ stays fixed even as the editing parent $Z_{k-1}$ changes.
+
+\input{sections/blue-selection}

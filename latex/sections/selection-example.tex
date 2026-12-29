@@ -1,0 +1,52 @@
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/skill-inheritance.pdf}
+  \caption{\textbf{Module inheritance over four blue edits.}
+  Filled boxes show source risks at initialization and at each change of source.
+  Open circles retain the previous source.
+  We reconstruct intermediate choices from the recorded dimension scores on 24 matched variants, assuming stable coverage and no additional freezes.
+  The last column reports the measured risks of the assembled bank v12.}
+  \label{fig:inheritance}
+\end{figure}
+
+\begin{multicols}{2}
+\paragraph{Early stopping without eligibility.}
+Both runs used 24 matched variants in round 2 with $\delta_R=\delta_H=10$.
+Version numbers refer to banks within each run.
+
+In the joint run (Figure~\ref{fig:red-blue}), v3 achieved gains of $(-14,-5,6,4,24)$ relative to v2.
+Three dimensions improved and risk fell from 935 to 920, so (\ref{eq:stop}) ended the search.
+Hits rose from 234 to 252, exceeding the limit of 244.
+Although v3 failed the eligibility test in (\ref{eq:eligibility}), it supplied D3--D5 to v4.
+The system kept D1 and D2 from v2 and evaluated the combined bank on all 24 variants.
+With 837 risk points and 226 hits, v4 entered the next round.
+
+\paragraph{Eligibility without early stopping.}
+In Figure~\ref{fig:inheritance}, the blue editor used an enhanced prompt.
+The reference v4 recorded 929 risk points and 251 hits.
+For D3, v5 reduced risk from 209 to 186.
+The next candidate, v7, scored 189.
+Its gain of 20 over v4 counted toward early stopping, but v5 retained D3 because its gain was 23.
+
+Candidate v9 qualified with 913 risk points and 248 hits.
+It improved only D1 and D3, so the blue team continued to edit the bank.
+
+\columnbreak
+\noindent The last candidate v11 increased risk to 953 and hits to 254 but supplied D3 and D4 under (\ref{eq:source}).
+The assembled bank v12 qualified and entered the next round.
+Relative to v4, risk fell by 17 points and hits rose by one, within tolerance.
+
+\paragraph{What the joint test measures.}
+Let $m_d$ be the final source index for dimension $d$.
+On the same pairs, the discrepancy between the assembled bank and the source scores is
+\begin{equation}
+  \varepsilon=R(Z)-\sum_{d=1}^{5} R_d(X_{m_d}),
+  \label{eq:discrepancy}
+\end{equation}
+where $R_d$ sums the risks for dimension $d$.
+The two runs gave $\varepsilon=837-901=-64$ and $\varepsilon=912-861=51$, respectively.
+With fixed pairs and an expanding set of valid sources, each source risk is a running minimum.
+Their sum can only stay constant or decrease.
+The measured risk of $Z$ has no such guarantee.
+Both interactions among skills and variation in execution or evaluation can affect the discrepancy.
+\end{multicols}

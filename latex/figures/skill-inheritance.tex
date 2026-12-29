@@ -1,0 +1,73 @@
+% Compile this standalone artwork twice with pdfLaTeX.
+% Reproduction data: evidence/selection.csv, case B, round 2 (24 matched variants).
+% Module sources are reconstructed from dimension-wise records under matched
+% coverage. Each step carries an earlier source unless a strictly lower risk
+% is observed. The assembled bank v12 is evaluated separately.
+\RequirePackage{fix-cm}
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[paperwidth=164mm,paperheight=56mm,margin=0mm]{geometry}
+\pagestyle{empty}
+\pdfinfo{/Title (Module inheritance and whole-bank evaluation) /Subject (Blue-team skill evolution)}
+\definecolor{Ink}{HTML}{202328}
+\definecolor{Soft}{HTML}{555961}
+\definecolor{Thin}{HTML}{9CA0A4}
+\definecolor{Blue}{HTML}{315D85}
+\begin{document}
+\noindent\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1mm,y=-1mm,
+  every node/.style={font=\fontsize{9}{10}\selectfont,inner sep=0pt,outer sep=0pt,text=Ink,align=center},
+  heading/.style={font=\bfseries\fontsize{10}{12}\selectfont},
+  tag/.style={font=\fontsize{8.6}{9.5}\selectfont},
+  note/.style={font=\fontsize{8.5}{10}\selectfont,text=Soft},
+  rule/.style={line width=.4pt,draw=Thin},
+  arr/.style={line width=.55pt,draw=Ink,-{Stealth[length=1.52mm,width=1.24mm]}},
+  update/.style={fill=Blue,text=white,minimum width=8mm,minimum height=4.18mm,tag},
+  initial/.style={tag,fill=Soft!10,draw=Soft,line width=.4pt,minimum width=8mm,minimum height=4.18mm}]
+% Columns show the observed candidates. A dot means that the source persisted.
+\node[heading] at (48,3) {Module inheritance by dimension};
+\node[heading] at (132,3) {Recombination and retest};
+\draw[rule] (2,6)--(94,6) (100,6)--(162,6);
+\foreach \x/\v in {15/4,32/5,49/7,66/9,83/11}{
+  \node[tag] at (\x,9.7) {v\v};}
+\node[note] at (109,9.7) {Source};
+\node[note] at (129,9.7) {Source risk};
+\node[note] at (152,9.7) {v12 risk};
+% Each row gives the dimension, v4/v5/v7/v9/v11 risks, source minimum,
+% v12 retest risk and final source identity, respectively.
+\foreach \d/\start/\a/\b/\c/\e/\old/\new/\src in {
+ 1/185/183/175/162/196/162/164/9,
+ 2/59/68/67/69/65/59/74/4,
+ 3/209/186/189/178/165/165/166/11,
+ 4/112/120/116/120/111/111/105/11,
+ 5/364/397/394/384/416/364/403/4}{
+ \pgfmathsetmacro\yy{9.3+6.5*\d}
+ \node[tag] at (5,\yy) {D\d};
+ \draw[arr,draw=Soft!80] (15,\yy)--(102,\yy);
+ \node[initial] at (15,\yy) {\start};
+ \foreach \x/\val/\prev in {32/\a/\start,49/\b/{min(\a,\start)},
+       66/\c/{min(\b,\a,\start)},83/\e/{min(\c,\b,\a,\start)}}{
+    \pgfmathtruncatemacro\prevbest{\prev}
+    \ifnum\val<\prevbest
+      \node[update] at (\x,\yy) {\val};
+    \else
+      \draw[fill=white,draw=Soft,line width=.54pt] (\x,\yy) circle(.71mm);
+    \fi}
+ \node[text=Blue] at (109,\yy) {v\src};
+ \node at (129,\yy) {\old};
+ \node at (152,\yy) {\new};}
+\draw[rule] (2,45.7)--(94,45.7) (100,45.7)--(162,45.7);
+\node[initial] at (7,50.7) {185};
+\node[note,anchor=west] at (13,50.7) {Initial risk};
+\node[update] at (33,50.7) {183};
+\node[note,anchor=west] at (39,50.7) {New minimum};
+\draw[Soft] (65,50.7)--(72,50.7);
+\draw[fill=white,draw=Soft,line width=.54pt] (68.5,50.7) circle(.71mm);
+\node[note,anchor=west] at (74,50.7) {No update};
+\node[note] at (114,50.7) {Sum of minima $861$};
+\draw[rule] (130,48.4)--(130,53);
+\node[text=Blue] at (146,50.7) {$R=912,\ H=252$};
+\end{tikzpicture}
+\end{document}

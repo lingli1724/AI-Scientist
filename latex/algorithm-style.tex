@@ -1,0 +1,21 @@
+% Ruled, numbered, non-floating pseudocode for the two-column excerpt.
+\newcounter{procedure}
+\newcounter{pseudoline}
+\newenvironment{procedure}[2]{%
+  \par\addvspace{.8em}\noindent\begin{minipage}{\linewidth}
+  \refstepcounter{procedure}\label{#1}\setcounter{pseudoline}{0}%
+  \raggedright\fontsize{9.5}{11.45}\selectfont
+  \hrule height .75pt\relax\vskip 3.6pt
+  \textbf{Algorithm \theprocedure}\enspace #2\par
+  \vskip 3.4pt\hrule height .37pt\relax\vskip 3.6pt
+}{%
+  \vskip 3.6pt\hrule height .75pt\relax
+  \end{minipage}\par\addvspace{.65em}\ignorespacesafterend
+}
+\newcommand{\aline}[2][0]{%
+  \stepcounter{pseudoline}\par\noindent
+  \hangindent=\dimexpr 2.25em+#1em\relax
+  \makebox[1.05em][r]{\scriptsize\thepseudoline}\hspace{.65em}%
+  \hspace{#1em}#2\par}
+\newcommand{\kw}[1]{\textbf{#1}}
+\newcommand{\fn}[1]{\mathop{\mathrm{#1}}\nolimits}
