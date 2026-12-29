@@ -1,0 +1,101 @@
+% Adaptive red teaming and external skill evolution. Compile twice with pdfLaTeX.
+\RequirePackage{fix-cm}
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+% By default the 164 mm x 50 mm output fits the full report text width.
+% Change the switch to \reviewcaptiontrue for a preview with the caption.
+% For a local build that uses only the installed TeX Live tree, run twice:
+% TEXMFHOME="$PWD/.texmf" pdflatex skill-evolution.tex
+\newif\ifreviewcaption
+\reviewcaptionfalse
+\ifreviewcaption
+  \usepackage[paperwidth=164mm,paperheight=64mm,margin=0mm]{geometry}
+\else
+  \usepackage[paperwidth=164mm,paperheight=50mm,margin=0mm]{geometry}
+\fi
+\pagestyle{empty}
+\pdfinfo{/Title (Adaptive task search and skill evolution) /Subject (Scientific agent, fixed model parameters)}
+\definecolor{Ink}{HTML}{202328}
+\definecolor{Soft}{HTML}{555961}
+\definecolor{Thin}{HTML}{9CA0A4}
+\definecolor{Red}{HTML}{A0433D}
+\definecolor{Blue}{HTML}{315D85}
+\newcommand{\Q}{\widehat Q_t}
+\begin{document}
+\noindent\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1mm,y=-1mm,
+  every node/.style={font=\fontsize{9}{10}\selectfont,inner sep=0pt,outer sep=0pt,text=Ink,align=center},
+  heading/.style={font=\bfseries\fontsize{10}{12}\selectfont},
+  tag/.style={font=\fontsize{8.6}{9.5}\selectfont},
+  note/.style={font=\fontsize{8.5}{10}\selectfont,text=Soft},
+  thinarr/.style={line width=.52pt,draw=Ink,-{Stealth[length=1.6mm,width=1.36mm]}},
+  marr/.style={line width=.58pt,draw=Ink,-{Stealth[length=1.9mm,width=1.55mm]}},
+  label/.style={font=\fontsize{9.4}{10.5}\selectfont}]
+% A round hands off the retained tasks before the blue search begins.
+\draw[thinarr] (45.5,4)--(116.6,4);
+\node[fill=white,inner xsep=1.8mm] at (82,4) {Retained tasks $\Q$};
+% Schematic trajectory for a single variant. Crosses indicate rejected edits.
+% It does not encode per-step scores, trial counts or a particular task.
+\node[heading] at (23.8,4) {\textcolor{Red}{Red team}\,\ $\cdot$\,\ Task search};
+\node[note] at (23.8,9.5) {Fixed skill bank $B_t$};
+\foreach \x/\y/\u/\v in {6/25/14/30,16/20/23/27,28/18.9/35/27.1}{
+  \draw[Thin,line width=.55pt,dash pattern=on 1.4pt off 1.2pt] (\x,\y)--(\u,\v);
+  \draw[Soft,line width=.62pt] (\u-.8,\v-.8)--(\u+.8,\v+.8) (\u-.8,\v+.8)--(\u+.8,\v-.8);}
+\draw[Red,line width=1.1pt] (6,25)--(16,20)--(28,18.9)--(40,15.5);
+\foreach \x/\y in {16/20,28/18.9}{\filldraw[fill=Red,draw=white,line width=.45pt] (\x,\y) circle(1.18mm);}
+\filldraw[fill=white,draw=Ink,line width=.72pt] (6,25) circle(1.26mm);
+\draw[Red,line width=.55pt,fill=white] (40,15.5) circle(1.84mm);
+\fill[Red] (40,15.5) circle(1.17mm);
+\node[label] at (6,20.2) {$q_i$};
+\node[label,text=Red] at (40,21.1) {$\hat q_i$};
+\node[tag] at (23.8,36.5) {$\Delta R_C>0$ and attribution};
+% q'_i denotes a proposed task edit. C is the set of target rubric items.
+% B is a whole bank under evaluation. The model weights remain fixed.
+\draw[Ink,line width=.55pt,fill=white] (64.7,10.2) rectangle (99.3,20.9);
+\node[heading] at (82,13.5) {AI Scientist $\mathcal{A}_\theta$};
+\node[note] at (82,18.1) {Frozen parameters};
+\draw[thinarr] (82,20.9)--(82,29.0);
+\node[note,anchor=east] at (79.9,24.9) {Trace};
+\node[note,anchor=west] at (84.1,24.9) {Artifacts};
+\draw[Ink,line width=.55pt,fill=white] (64.7,29.0) rectangle (99.3,37.2);
+\node[heading] at (82,33.1) {TRUST evaluator};
+\draw[marr] (44.5,15.5)--(64.7,15.5);
+\node[label] at (54.7,11.9) {$q'_i,B_t$};
+\draw[marr] (64.7,33.1)--(44.5,33.1);
+\node[note] at (54.7,29.4) {Risk change};
+\draw[marr] (117.8,15.5)--(99.3,15.5);
+\node[label] at (108.5,11.9) {$\Q,B$};
+\draw[marr] (99.3,33.1)--(117.8,33.1);
+\node[note] at (108.55,29.4) {Feedback};
+% Module sources follow the example in evidence/selection.md, case A.
+% B_t = v2, B' = v3, assembled bank = v4. The example illustrates one
+% possible composition. The admissibility decision uses whole-bank results.
+\node[heading] at (140.2,4) {\textcolor{Blue}{Blue team}\,\ $\cdot$\,\ Skill evolution};
+\node[note] at (140.2,9.2) {Fixed task set $\Q$};
+\node[tag,anchor=east] at (125.9,15.2) {$B_t$};
+\node[tag,anchor=east] at (125.9,21.4) {$B'$};
+\node[tag,anchor=east] at (125.9,29.4) {$\widetilde B$};
+\foreach \i in {1,...,5}{
+  \pgfmathsetmacro\x{123.8+6.84*\i}
+  \ifnum\i<3
+    \def\cc{Soft}\def\yy{15.2}\def\off{21.4}
+  \else
+    \def\cc{Blue}\def\yy{21.4}\def\off{15.2}
+  \fi
+  \draw[Ink!22,line width=.45pt,fill=Ink!3] (\x-2.96,\off-1.64) rectangle (\x+2.96,\off+1.64);
+  \path[fill=\cc!85,draw=\cc,line width=.47pt] (\x-2.96,\yy-1.64) rectangle (\x+2.96,\yy+1.64);
+  \draw[draw=\cc,line width=.5pt,-{Stealth[length=1.18mm,width=1.04mm]}] (\x,\yy+1.64)--(\x,26.95);
+  \path[draw=\cc,line width=.53pt,fill=\cc!10] (\x-2.96,27.3) rectangle (\x+2.96,31.5);
+  \node[text=\cc,font=\fontsize{7.6}{8.4}\selectfont] at (\x,29.4) {D\i};}
+\node[tag] at (140.3,36.5) {Retest the assembled bank};
+\draw[thinarr,rounded corners=1.25mm] (140.3,39.3)--(140.3,45.7)--(23.8,45.7)--(23.8,39.3);
+\node[fill=white,inner xsep=1.8mm] at (82,45.7) {Selected skill bank $B_{t+1}$};
+\ifreviewcaption
+\node[anchor=north west,text width=161mm,align=left,font=\fontsize{9.0}{10.8}\selectfont] at (1.5,50.4) {%
+\textbf{Adaptive task search and skill evolution.}
+The red team retains an edit if it raises risk on the target items $C$ and passes attribution review. The blue team distills skills from traces and compares whole banks on the same tasks using risk and hit counts. Here $\widetilde B$ inherits D1--D2 from $B_t$ and D3--D5 from $B'$.};
+\fi
+\end{tikzpicture}
+\end{document}
