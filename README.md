@@ -7,7 +7,7 @@
 ## 阅读顺序
 
 1. [第三部分英文框架](outline.md)按动机、系统、算法、实验与结论五节规划正文。
-2. [实验章节写作计划与样图](experiments.md)列出原始 L1–L3 版本与跨 Agent 对照、全部 L0 评测和已有红蓝迭代证据，附[五份数据导出表头](templates/)。
+2. [英文实验章节与三张主表](experiments.md)按版本、跨 Agent 和 L0 展开 Risk 与 Hit。破折号表示数据待填。已核对的红蓝记录单列在 3.4.3 节。另附[主表填写模板](templates/results/)和[原始数据导出说明](templates/)。
 3. [端到端流程与算法](protocol.md)给出流程图、两段伪代码、源码定位和版本差异。
 4. [同题配对与两个选版实例](evidence/selection.md)对照八个条件的前三轮，追踪一次技能组合从模块来源到最终成绩的过程。
 5. [数据说明](evidence/README.md)区分本次核对与[早期七组实验截面](evidence/summary.md)，列出字段定义与复核边界。
