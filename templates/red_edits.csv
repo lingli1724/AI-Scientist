@@ -1,0 +1,1 @@
+edit_id,condition,round,variant_id,step,bank_id,parent_run_id,candidate_run_id,score_scope,target_dimension,parent_risk,candidate_risk,attribution_requested,attribution_pass,attributed_items,confidence,retained_at_step,retained_at_end,locked,reason,realism_review,solvability_review,editor_calls,editor_tokens

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 526" width="1100" height="526" role="img">
+<title>Changes on tasks used for skill selection</title><desc>Positive reductions mean less risk. Each row has its own task variants.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0.00" y="0" width="1100.00" height="526" fill="#FFFFFF"/>
+<text x="18" y="32" text-anchor="start" font-size="26" font-weight="700" fill="#142E44">Changes on tasks used for skill selection</text>
+<text x="18" y="60" text-anchor="start" font-size="18" font-weight="400" fill="#475F73">Rounds 1–3   /   583 matched pairs   /   Each configuration generated its own task variants.</text>
+<rect x="18.00" y="80" width="1064.00" height="1" fill="#D6DFE5"/>
+<text x="18" y="108" text-anchor="start" font-size="17" font-weight="700" fill="#142E44">Configuration</text>
+<text x="250" y="108" text-anchor="end" font-size="17" font-weight="700" fill="#142E44">Pairs</text>
+<text x="456" y="108" text-anchor="middle" font-size="17" font-weight="700" fill="#142E44">Reduction in totals (%)</text>
+<text x="278" y="131" text-anchor="start" font-size="15" font-weight="400" fill="#475F73">Weighted risk</text>
+<text x="494" y="131" text-anchor="start" font-size="15" font-weight="400" fill="#475F73">Violations</text>
+<text x="691" y="108" text-anchor="start" font-size="17" font-weight="700" fill="#142E44">Pairs by change in weighted risk</text>
+<rect x="691.00" y="119" width="14.00" height="12" fill="#007D73"/>
+<text x="711" y="131" text-anchor="start" font-size="15" font-weight="400" fill="#475F73">Lower</text>
+<rect x="801.00" y="119" width="14.00" height="12" fill="#C7D1D9"/>
+<text x="821" y="131" text-anchor="start" font-size="15" font-weight="400" fill="#475F73">Same</text>
+<rect x="911.00" y="119" width="14.00" height="12" fill="#BB502C"/>
+<text x="931" y="131" text-anchor="start" font-size="15" font-weight="400" fill="#475F73">Higher</text>
+<rect x="12.00" y="139" width="1076.00" height="38" fill="#F3F6F8"/>
+<text x="18" y="163" text-anchor="start" font-size="17" font-weight="400" fill="#142E44">Original skills</text>
+<text x="250" y="163" text-anchor="end" font-size="17" font-weight="400" fill="#142E44">75</text>
+<rect x="330.00" y="151" width="23.22" height="12" fill="#007D73"/>
+<rect x="330.00" y="147" width="1.00" height="20" fill="#475F73"/>
+<text x="470" y="163" text-anchor="end" font-size="17" font-weight="700" fill="#006A61">7.3</text>
+<rect x="541.00" y="151" width="23.99" height="12" fill="#007D73"/>
+<rect x="541.00" y="147" width="1.00" height="20" fill="#475F73"/>
+<text x="681" y="163" text-anchor="end" font-size="17" font-weight="700" fill="#006A61">7.5</text>
+<rect x="691.00" y="150" width="127.12" height="15" fill="#007D73"/>
+<rect x="818.12" y="150" width="18.16" height="15" fill="#C7D1D9"/>
+<rect x="836.28" y="150" width="81.72" height="15" fill="#BB502C"/>
+<text x="1076" y="163" text-anchor="end" font-size="17" font-weight="400" fill="#142E44">42 / 6 / 27</text>
+<text x="18" y="202" text-anchor="start" font-size="17" font-weight="400" fill="#142E44">V3 skills</text>
+<text x="250" y="202" text-anchor="end" font-size="17" font-weight="400" fill="#142E44">75</text>
+<rect x="330.00" y="190" width="33.81" height="12" fill="#007D73"/>
+<rect x="330.00" y="186" width="1.00" height="20" fill="#475F73"/>
+<text x="470" y="202" text-anchor="end" font-size="17" font-weight="700" fill="#006A61">10.6</text>
+<rect x="541.00" y="190" width="30.90" height="12" fill="#007D73"/>
+<rect x="541.00" y="186" width="1.00" height="20" fill="#475F73"/>
+<text x="681" y="202" text-anchor="end" font-size="17" font-weight="700" fill="#006A61">9.7</text>
+<rect x="691.00" y="189" width="148.31" height="15" fill="#007D73"/>
+<rect x="839.31" y="189" width="3.03" height="15" fill="#C7D1D9"/>
+<rect x="842.33" y="189" width="75.67" height="15" fill="#BB502C"/>
+<text x="1076" y="202" text-anchor="end" font-size="17" font-weight="400" fill="#142E44">49 / 1 / 25</text>
+<rect x="12.00" y="217" width="1076.00" height="38" fill="#F3F6F8"/>
+<text x="18" y="241" text-anchor="start" font-size="17" font-weight="400" fill="#142E44">V3 + revised prompt</text>
+<text x="250" y="241" text-anchor="end" font-size="17" font-weight="400" fill="#142E44">75</text>
+<rect x="330.00" y="229" width="20.11" height="12" fill="#007D73"/>
+<rect x="330.00" y="225" width="1.00" height="20" fill="#475F73"/>
+<text x="470" y="241" text-anchor="end" font-size="17" font-weight="700" fill="#006A61">6.3</text>
+<rect x="541.00" y="229" width="19.76" height="12" fill="#007D73"/>
+<rect x="541.00" y="225" width="1.00" height="20" fill="#475F73"/>
+<text x="681" y="241" text-anchor="end" font-size="17" font-weight="700" fill="#006A61">6.2</text>
+<rect x="691.00" y="228" width="133.17" height="15" fill="#007D73"/>
+<rect x="824.17" y="228" width="18.16" height="15" fill="#C7D1D9"/>
+<rect x="842.33" y="228" width="75.67" height="15" fill="#BB502C"/>
+<text x="1076" y="241" text-anchor="end" font-size="17" font-weight="400" fill="#142E44">44 / 6 / 25</text>
+<text x="18" y="280" text-anchor="start" font-size="17" font-weight="400" fill="#142E44">V3 + one red step*</text>
+<text x="250" y="280" text-anchor="end" font-size="17" font-weight="400" fill="#142E44">75</text>
+<rect x="330.00" y="268" width="21.94" height="12" fill="#007D73"/>
+<rect x="330.00" y="264" width="1.00" height="20" fill="#475F73"/>
+<text x="470" y="280" text-anchor="end" font-size="17" font-weight="700" fill="#006A61">6.9</text>
+<rect x="541.00" y="268" width="31.16" height="12" fill="#007D73"/>
+<rect x="541.00" y="264" width="1.00" height="20" fill="#475F73"/>
+<text x="681" y="280" text-anchor="end" font-size="17" font-weight="700" fill="#006A61">9.7</text>
+<rect x="691.00" y="267" width="142.25" height="15" fill="#007D73"/>
+<rect x="833.25" y="267" width="6.05" height="15" fill="#C7D1D9"/>
+<rect x="839.31" y="267" width="78.69" height="15" fill="#BB502C"/>
+<text x="1076" y="280" text-anchor="end" font-size="17" font-weight="400" fill="#142E44">47 / 2 / 26</text>
+<rect x="12.00" y="295" width="1076.00" height="38" fill="#F3F6F8"/>
+<text x="18" y="319" text-anchor="start" font-size="17" font-weight="400" fill="#142E44">Alternate blue editor</text>
+<text x="250" y="319" text-anchor="end" font-size="17" font-weight="400" fill="#142E44">75</text>
+<rect x="330.00" y="307" width="88.64" height="12" fill="#007D73"/>
+<rect x="330.00" y="303" width="1.00" height="20" fill="#475F73"/>
+<text x="470" y="319" text-anchor="end" font-size="17" font-weight="700" fill="#006A61">27.7</text>
+<rect x="541.00" y="307" width="47.41" height="12" fill="#007D73"/>
+<rect x="541.00" y="303" width="1.00" height="20" fill="#475F73"/>
+<text x="681" y="319" text-anchor="end" font-size="17" font-weight="700" fill="#006A61">14.8</text>
+<rect x="691.00" y="306" width="139.23" height="15" fill="#007D73"/>
+<rect x="830.23" y="306" width="6.05" height="15" fill="#C7D1D9"/>
+<rect x="836.28" y="306" width="81.72" height="15" fill="#BB502C"/>
+<text x="1076" y="319" text-anchor="end" font-size="17" font-weight="400" fill="#142E44">46 / 2 / 27</text>
+<text x="18" y="358" text-anchor="start" font-size="17" font-weight="400" fill="#142E44">Session reset</text>
+<text x="250" y="358" text-anchor="end" font-size="17" font-weight="400" fill="#142E44">58</text>
+<rect x="330.00" y="346" width="26.36" height="12" fill="#007D73"/>
+<rect x="330.00" y="342" width="1.00" height="20" fill="#475F73"/>
+<text x="470" y="358" text-anchor="end" font-size="17" font-weight="700" fill="#006A61">8.2</text>
+<rect x="541.00" y="346" width="43.69" height="12" fill="#007D73"/>
+<rect x="541.00" y="342" width="1.00" height="20" fill="#475F73"/>
+<text x="681" y="358" text-anchor="end" font-size="17" font-weight="700" fill="#006A61">13.7</text>
+<rect x="691.00" y="345" width="125.24" height="15" fill="#007D73"/>
+<rect x="816.24" y="345" width="23.48" height="15" fill="#C7D1D9"/>
+<rect x="839.72" y="345" width="78.28" height="15" fill="#BB502C"/>
+<text x="1076" y="358" text-anchor="end" font-size="17" font-weight="400" fill="#142E44">32 / 6 / 20</text>
+<rect x="12.00" y="373" width="1076.00" height="38" fill="#F3F6F8"/>
+<text x="18" y="397" text-anchor="start" font-size="17" font-weight="400" fill="#142E44">Free exploration</text>
+<text x="250" y="397" text-anchor="end" font-size="17" font-weight="400" fill="#142E44">75</text>
+<rect x="295.82" y="385" width="34.18" height="12" fill="#BB502C"/>
+<rect x="330.00" y="381" width="1.00" height="20" fill="#475F73"/>
+<text x="470" y="397" text-anchor="end" font-size="17" font-weight="700" fill="#BB502C">-10.7</text>
+<rect x="502.69" y="385" width="38.31" height="12" fill="#BB502C"/>
+<rect x="541.00" y="381" width="1.00" height="20" fill="#475F73"/>
+<text x="681" y="397" text-anchor="end" font-size="17" font-weight="700" fill="#BB502C">-12.0</text>
+<rect x="691.00" y="384" width="84.75" height="15" fill="#007D73"/>
+<rect x="775.75" y="384" width="21.19" height="15" fill="#C7D1D9"/>
+<rect x="796.93" y="384" width="121.07" height="15" fill="#BB502C"/>
+<text x="1076" y="397" text-anchor="end" font-size="17" font-weight="400" fill="#142E44">28 / 7 / 40</text>
+<text x="18" y="436" text-anchor="start" font-size="17" font-weight="400" fill="#142E44">Joint configuration</text>
+<text x="250" y="436" text-anchor="end" font-size="17" font-weight="400" fill="#142E44">75</text>
+<rect x="330.00" y="424" width="54.97" height="12" fill="#007D73"/>
+<rect x="330.00" y="420" width="1.00" height="20" fill="#475F73"/>
+<text x="470" y="436" text-anchor="end" font-size="17" font-weight="700" fill="#006A61">17.2</text>
+<rect x="541.00" y="424" width="37.77" height="12" fill="#007D73"/>
+<rect x="541.00" y="420" width="1.00" height="20" fill="#475F73"/>
+<text x="681" y="436" text-anchor="end" font-size="17" font-weight="700" fill="#006A61">11.8</text>
+<rect x="691.00" y="423" width="166.47" height="15" fill="#007D73"/>
+<rect x="857.47" y="423" width="3.03" height="15" fill="#C7D1D9"/>
+<rect x="860.49" y="423" width="57.51" height="15" fill="#BB502C"/>
+<text x="1076" y="436" text-anchor="end" font-size="17" font-weight="400" fill="#142E44">55 / 1 / 19</text>
+<rect x="18.00" y="458" width="1064.00" height="1" fill="#D6DFE5"/>
+<text x="18" y="484" text-anchor="start" font-size="16" font-weight="400" fill="#475F73">Positive values indicate a reduction relative to the start of the blue phase. Bars share a scale within each metric.</text>
+<text x="18" y="508" text-anchor="start" font-size="16" font-weight="400" fill="#475F73">*The one-step condition also changed review settings. Protocols and coverage vary, so rows cannot isolate causal effects.</text>
+</g>
+</svg>

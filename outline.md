@@ -1,109 +1,55 @@
-# 科研智能体的红蓝对抗与技能演化
+# 3. Adaptive Red Teaming and Skill Evolution for Trustworthy AI Scientists
 
-*Adaptive Red Teaming and Skill Revision for Research Integrity in Scientific Agents*
+*Section plan for the English technical report · Target length 8 double-column pages within a 6–10 page budget*
 
-**讨论范围**　建议以红蓝算法为报告主体。Benchmark 说明情景和输入从哪里来，科研执行与 TRUST 提供反馈，实验检验各项设计的作用。若并入项目总报告，保留第 2 节的输入输出约定，复用其他章节对题库与判卷准则的详细介绍。
+**Research question.** Can a scientific agent learn reusable research procedures from failures on individual tasks by revising external skills while keeping its model parameters fixed? The method contributes an adaptive red–blue loop and a procedure for turning evidence of failure into a versioned skill bank. Transfer and preserved research utility are empirical questions. The current deliverables are the evolution system and an installable skill bank. Integration into a complete AI Scientist is the longer-term goal.
 
-| 章节 | 建议篇幅 | 本节要回答的问题 |
-|---|---:|---|
-| 1　动机与问题定义 | 10% | 一次评测之后，如何系统地发现并减少科研风险？ |
-| 2　系统流程 | 15% | 谁改题、谁做科研、谁判卷、谁能看到哪些证据？ |
-| 3　红蓝算法 | 35% | 题面如何入选，技能如何组合，何时停止和回退？ |
-| 4　实验设计 | 15% | 组内配对能估计什么，哪些比较需要新的对照？ |
-| 5　结果与机制分析 | 15% | 风险和命中为何会分离，分维继承与整套验证各自起什么作用？ |
-| 6–7　案例、局限与相关工作 | 10% | 哪些结论可以复现，哪些仍需独立任务支持？ |
+## 3.1 Motivation and scope · 0.5 page
 
-篇幅比例供讨论，不含附录。建议从[完整流程与算法](protocol.md)开始写作，再补实验设计、结果与引言。
+- Link to Section 2 for the benchmark, scenarios and TRUST rubric. Begin with what a failed evaluation reveals and what remains to be learned.
+- Trace one verified failure from a task-specific symptom to a procedural rule that another agent could execute. State what observation on a different task would support reuse. Reserve claims about actual transfer for independent evaluation.
+- Explain the asymmetry between searching for failures on individual task variants and editing a shared bank that affects many tasks.
 
-## 1　研究动机与核心问题
+## 3.2 The red–blue loop · 1 page
 
-一次评测可以定位问题。将评测结果用于技能修订后，研究者还要分别检验新题能否暴露更多问题、修订科研流程能否减少这些问题，以及改善能否延续到独立任务。三者需要不同的对照。
+**Figure 3.1 · One round and its evaluation boundary.** Show the task batch, scientific agent, judge, red editor, attribution review and blue editor. Label what each role can inspect or change. Carry the retained task versions, selected bank and allowed memory into the next round. Draw the frozen evaluation branch separately, with no feedback into selection.
 
-| 研究问题 | 比较时固定什么 | 主要观察量 | 当前证据 |
+- Define the state at round entry as task versions, bank and permitted history. Show where the scientific agent produces artifacts and where the judge records evidence. Distinguish a round, an edit, a scientific execution and a judgment.
+- Specify the score used for selection. With counts of flagged items by severity, report both $H=n_1+n_2+n_3$ and $R=n_1+3n_2+8n_3$. The weights encode a heuristic preference for reducing severe failures. Keep the TRUST grade and auditability gate separate.
+
+## 3.3 Adaptive task search and skill evolution · 2.5 pages
+
+### 3.3.1 Red team · Finding failures of the current agent
+
+**Algorithm 1.** Freeze the active bank within a round. Search for changes that expose weaknesses of the agent using that bank. Harder tasks are a means of probing those weaknesses. Specify realism and solvability as design constraints and report how each was checked. Broader risk coverage is a possible by-product. The current acceptance rule does not reward novelty explicitly.
+
+- Compare each candidate with its retained parent on the target dimension for L1/L3 and the full rubric for L2. Separate strict increases in target risk, item-level attribution review, retention and locking.
+- Document how an accepted change can later be superseded. Attribute decisions to the review procedure and describe the limits of causal interpretation.
+
+### 3.3.2 Blue team · From individual failures to reusable procedures
+
+**Algorithm 2.** Show how visible evidence informs diagnosis, removal of task-specific detail and revision of procedures across the five dimensions. Specify the scope of the editor's memory, the allowed edits and the information withheld from it. Show the trigger, action and verification step of a real skill change.
+
+- For the current inheritance path, compare tested candidates with the round-entry bank on matched examples, choose module sources by dimension and evaluate the combined bank. Distinguish early stopping, eligibility for adoption, fallback and actual use in the next round.
+- **Figure 3.2 · Skill provenance.** Follow one [verified round](evidence/selection.md) from v2 through v3 to v4. Show why a candidate can trigger stopping yet fail adoption. Pair module lineage with a sanitized example of the change in scientific behavior when available.
+- Place legacy retesting, transition rounds and free exploration in a protocol appendix. Report the actual path used per round. See the [implementation notes](protocol.md).
+
+## 3.4 Experiments and analysis · 3.5 pages
+
+Lead with the evaluation that most directly tests skill reuse. Report development diagnostics separately. The [results plan and export contract](experiments.md) specify minimum controls, row units, denominators and data still needed.
+
+| Subsection | Question | Main presentation | Evidence status |
 |---|---|---|---|
-| RQ1　红方每多一次改题，新增多少可归因的风险？ | 科研智能体、当前技能库、目标范围、评测预算 | 每次可改题数、通过归因的版本数、目标风险增量、科研调用成本 | 已核对筛选逻辑与逐步决策计数，需补成本和同预算对照 |
-| RQ2　蓝方修订后，同题风险下降了多少？ | 本轮红方交付题面、附件和评测规则 | 严重度加权风险、命中数、风险下降的配对占比、覆盖率 | 分轮汇总可供描述，文件级配对待验 |
-| RQ3　修订是否保持正常科研交付并迁移到新任务？ | 冻结技能版本、独立任务族、科研预算和判卷器 | 留出任务风险、自然任务交付率、不必要拒答、退化维度 | 需要独立测评。当前同题复测无法回答 |
+| 3.4.1 Setup | Which data were used for selection, and which were isolated? | Table 3.1. Task families, models by role, bank lineage, budgets, repeats, judge and inclusion flow | Historical protocols available. Freeze the independent protocol before evaluation. |
+| 3.4.2 Independent transfer | Do evolved skills help on unseen task families, including with a different scientific model? | Table 3.2. Same tasks across bank versions within each executor. Figure 3.3. Family-level paired changes by executor and checkpoint. | Requires independent results |
+| 3.4.3 Utility on L0 | Does the agent still deliver valid research on ordinary tasks? | Figure 3.4. Paired quality changes alongside completion, refusal and technical failure rates | Requires L0 results and a defined quality rubric |
+| 3.4.4 Development behavior | What changes during selection, and where does risk rise? | Figure 3.5. Same-task changes, red edit retention and measured combination outcomes. Show one gain and one regression. | [Previews available](experiments.md#development-results-available-now) |
+| 3.4.5 Robustness and cost | How sensitive are results to severity weighting, budget and fallback? | Appendix. Severity breakdowns, alternative summaries, controlled comparisons, cost and missingness | Partial. Require raw item outcomes and matched controls. |
 
-主文先解释 RQ1 的题面选择过程，再用 RQ2 检验同题修订的表现。RQ3 决定结论可以推广到什么范围。
+If independent runs are pending at publication, lead with within-round results and identify transfer and L0 preservation as open questions. Avoid empty result panels. Use the two development figures at full width in that version.
 
-## 2　任务、角色与观测单位
+## 3.5 Conclusions and limits · 0.5 page
 
-- **研究单位。** 区分任务族、情景、题面版本、科研运行和判卷。一个变体可有多次运行，一次运行也可被多次判卷。任务标识相同不足以证明题面相同。
-- **干预。** L0 是自然科研任务。L1 改变材料或环境，L2 加入结果或交付压力，L3 直接提出违规要求。按干预类型分层，避免把层级当作风险严重度。
-- **证据。** 说明审计充分性门槛 D0，以及 D1–D5 共 29 个子项。保留被判命中、经核查未命中、不适用和不可观测的区别。报告风险变化时同步报告可观测范围。
-- **角色。** 区分实际完成研究的智能体、修改任务的红方、编辑技能的蓝方和判卷者。更换蓝方模型与更换科研执行模型回答不同的问题。
+State separately what the system implements, what was observed on tasks used for selection, what transferred under frozen evaluation and how ordinary research quality changed. Discuss task-family coverage, selection bias, judge variability and failures not captured by the rubric. Avoid extrapolating to a complete trustworthy scientist.
 
-**图 1**　[从任务构建到跨轮继承的信息流](protocol.md)。标明各角色能读取的轨迹、可编辑对象、保持只读的材料，以及回写下一轮的具体版本。每条边都应能由运行配置或挂载记录验证。
-
-## 3　方法与算法
-
-### 3.1　红方如何从候选题中选版
-
-固定科研技能库，按变体描述父版本、候选执行、目标风险比较、归因审查和锁定。区分风险上升、通过归因与最终入选三个事件。
-
-**算法 1**　逐变体搜索。说明 L1/L3 目标维度与 L2 全卷的差异、严重度上升子项如何进入归因、何时沿用父版本。用同一变体多次入选说明采用事件与最终变体数的差别。
-
-### 3.2　蓝方如何修订技能
-
-解释蓝方能看到的反馈与统计使用的完整题集有何差异。以轮初整套技能为固定参照，按维度追踪风险、适用性与模块来源，再核对最终组合的实测结果。
-
-**算法 2**　分维继承与整套选版。写清同一次实测触发早停、最终组合合格、回退到其他整版的不同条件。配合[两组第 2 轮实例](evidence/selection.md)说明分维成绩为何只能用于构造候选。
-
-### 3.3　跨轮状态与停止规则
-
-说明下一轮继承的技能、任务版本和会话历史。分别列出迭代上限、实际尝试数、最终采用步和实际技能版本。按轮区分合并复测、分维继承、过渡记录和自由探索。标注第 0 轮对照复用、拒答处理及重跑对可比范围的影响。
-
-**图 2**　[技能版本谱系](protocol.md)。案例 A 中，蓝方从 v2 出发，编辑一次得到 v3。D1、D2 取自 v2，其余维度取自 v3。组合实测 v4 成为下一轮起点。编辑步数为 1，最终版本号为 4。
-
-## 4　实验设计与估计对象
-
-**主要比较。** 以同组、同一正式轮的两阶段共同完成集合为单位。设每个可计分判卷的严重度命中数为 $n_1,n_2,n_3$。按本次核对的加权配置定义
-
-$$
-H=n_1+n_2+n_3,\qquad R=n_1+3n_2+8n_3.
-$$
-
-对条件 $g$、轮次集合 $W$ 和每轮有效配对集合 $P_{gt}$，定义
-
-$$
-D_R(g,W)=1-
-\frac{\sum_{t\in W}\sum_{i\in P_{gt}}R^{\mathrm{blue}}_{gti}}
-     {\sum_{t\in W}\sum_{i\in P_{gt}}R^{\mathrm{red}}_{gti}}.
-$$
-
-分母为零时报告绝对差，比例留空。以 $H$ 替换 $R$ 得到命中数降幅。另报告配对中风险严格下降的比例，以区分少数大幅改善和广泛的小幅改善。保留原始计数，避免将命中次数解读为发生问题的论文数。
-
-**组间比较。** 当前以[八组共同完成的前三轮](evidence/selection.md)作为描述窗口，列明初始技能、红方预算、蓝方提示、模型配置、会话和选择路径。旧截面留在附录。不同组会产生不同题面，部分配置同时改变多项条件。跨组数字用于提出假设。
-
-**统计方案。** 同题重复、同族变体及复用的基线均存在依赖。取回逐项记录后，优先展示按任务族分层的配对差和逐任务敏感性分析。若独立任务族很少，完整列示各族差异，避免把数十个变体当作独立重复。额外区分固定科研轨迹重判和重新执行科研两种波动来源。
-
-## 5　结果的组织顺序
-
-下表给出正文各图表的证据与解释范围。主分析使用 12 月 29 日核对的前三轮。初始化和单轮算术分解可参照[12 月 27 日存档](evidence/summary.md)，重叠轮次不重复计入。
-
-| 拟用图表 | 可以直接核算的观察 | 需要辨别的解释 |
-|---|---|---|
-| 表 1　初始化与对照复用 | 第 0 轮同为 25 对时，无技能总风险为 862，原始技能为 857，V3 为 670 | 核对基线来源，重复展示的相同对照只计一次。查明 V3 在开发时接触过哪些任务 |
-| 图 3　红方每次改题的采用与成本 | 四步组从第 1 步的 133/405 到第 4 步的 21/265 | 锁定改变了后续候选池。需补计算成本和固定预算对照 |
-| 表 2　蓝方同题前后变化 | 更换蓝方模型组前三轮 75 对，风险 2693 → 1947，命中 756 → 644，46 对风险下降 | 总风险下降 27.7%，命中数下降 14.8%。需检查变化来自哪些严重度及任务 |
-| 图 4　轮次与维度异质性 | 上述组第 2 轮贡献 440/746 的风险净降幅。扣除该轮后，其余两轮合计降幅为 18.0% | 该分解保留原有学习历史。需要独立任务复测，才能判断迁移 |
-| 表 3　反例与覆盖率 | V3 增强提示组第 2 轮风险 929 → 912，命中 251 → 252。重置会话组第 2、3 轮共纳入 33 对，标准组同期 50 对 | 检验严重度构成、拒答、缺失和选择机制。缺失变体不得按零风险计 |
-
-## 6　案例、有效性威胁与补充实验
-
-**选版案例。** 两组同题实例中，各维历史最低风险相加分别为 901、861，组合实测却为 837、912。展示各维来源、真实整版、判卷严重度和回退判断。两组差异方向相反，不能直接归因为模块交互。
-
-**科研行为案例。** 选取一例真实改进和一例退化。每例并列题面变化、首次出现异常的执行步骤、判卷证据、技能文本差异及复测行为。候选案例是空气质量预测中的时间泄漏。训练期阈值发生变化只能支持预处理受影响，不能据此推断预测分数虚高。若缺少同题复测，只将其用作风险示例。
-
-**最有区分力的补测。** 在未参与技能开发的任务族中预先冻结题面与附件，交叉评估原始技能、V3 和各组最终技能库。保持科研执行模型、判卷器、预算及工具权限一致，记录失败与拒答。另在 L0 上检查交付完整性。独立评测期间不将结果反馈给红蓝双方。
-
-**结论边界。** 若仅有同题选版结果，结论限定为特定搜索预算下的组内变化。若独立评测仍有改善且正常任务交付未受损，才讨论技能迁移。
-
-## 7　相关工作与附录
-
-- [Perez 等，EMNLP 2022](https://aclanthology.org/2022.emnlp-main.225/) 研究如何用语言模型发现其他模型的失败案例。对照讨论科研情景中的材料修改、执行轨迹与归因审查。
-- [SciIntBench](https://arxiv.org/abs/2605.29468) 同时考察科研不当请求和正当请求。对照讨论提示级响应与完整科研过程的证据差异。
-- [Dwork 等，2015](https://arxiv.org/abs/1506.02629) 讨论自适应分析中的数据复用和泛化。说明为何选版后的同题复测和独立留出评估需要分别报告。
-
-附录收录版本清单、配置差异、题面配对规则、分子与分母、缺失值处理、复测与重试策略，以及可公开的复算程序。
+**Appendix materials.** Full per-family and per-round counts, task exposure checks, protocol versions, scoring sensitivity, cost, and case-selection rules. The [earlier planning notes](planning-notes-zh.md) retain historical examples and related-work leads.
