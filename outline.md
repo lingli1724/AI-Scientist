@@ -1,8 +1,8 @@
-# 3. Adaptive Red Teaming and Skill Evolution for Trustworthy AI Scientists
+# 3. Adversarial RSI for Trustworthy AI Scientists
 
 *Section plan for the English technical report · Target length 8 double-column pages within a 6–10 page budget*
 
-**Research question.** Can a scientific agent learn reusable research procedures from failures on individual tasks by revising external skills while keeping its model parameters fixed? The method contributes an adaptive red–blue loop and a procedure for turning evidence of failure into a versioned skill bank. We test reuse across agents and track violations on ordinary tasks. The current deliverables are the evolution system and an installable skill bank. Integration into a complete AI Scientist is the longer-term goal.
+**Research question.** Can a scientific agent learn reusable research procedures from failures on individual tasks by revising external skills while keeping its model parameters fixed? We implement adversarial recursive self-improvement (Adversarial RSI) through red–blue teaming. Each round revises the skill bank in response to failures and uses the selected bank to guide the next search. We test reuse across agents and track violations on ordinary tasks. The current deliverables are the evolution system and an installable skill bank. Integration into a complete AI Scientist is the longer-term goal.
 
 ## 3.1 Motivation
 
@@ -21,7 +21,7 @@
 - Define the state at round entry as task versions, bank and permitted history. Show where the scientific agent produces artifacts and where the judge records evidence. Distinguish a round, an edit, a scientific execution and a judgment.
 - Specify the score used for selection. With counts of flagged items by severity, report both $H=n_1+n_2+n_3$ and $R=n_1+3n_2+8n_3$. The weights encode a heuristic preference for reducing severe failures. Keep the TRUST grade and auditability gate separate.
 
-## 3.3 Adaptive Red–Blue Skill Evolution
+## 3.3 Red–Blue Teaming for Skill Evolution
 
 [Sections 3.1–3.3](pdf/red-blue-skill-evolution.pdf) · [Figure 3.2](latex/figures/skill-inheritance.pdf)
 

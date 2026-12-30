@@ -67,9 +67,10 @@ def typeset(combined):
     (tex/'build').mkdir(exist_ok=True)
     preamble=(tex/'main.tex').read_text().split(r'\begin{document}')[0]
     preamble=preamble.replace(r'\usepackage{graphicx}',r'\usepackage{graphicx,xcolor,booktabs,multirow}')
+    if not combined:
+        preamble+=r'\hypersetup{pdftitle={AI Scientist. Experiment design review (simulated Section 3.4)}}'
     preamble+=r"""
-\hypersetup{pdftitle={AI Scientist. Experiment design review (simulated Section 3.4)},
-pdfsubject={Five-agent study. Simulated scores for layout review only}}
+\hypersetup{pdfsubject={Five-agent study. Simulated scores for layout review only}}
 \begin{document}
 """
     title='sections-3.1-3.4-review' if combined else 'section-3.4-review'

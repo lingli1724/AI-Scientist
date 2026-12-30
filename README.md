@@ -1,6 +1,6 @@
-# 科研智能体的红蓝对抗与技能演化
+# Adversarial RSI for Trustworthy AI Scientists
 
-**技术报告框架**
+第三部分介绍技能库层面的对抗式递归自我改进（Adversarial RSI），以红蓝对抗（Red–Blue Teaming）实现。
 
 给定同一项科研任务，红方改变任务条件，寻找能暴露科研诚信问题的情景。蓝方根据科研行为与判卷证据修订可复用的技能。整个方法有两种不同的选择单位。红方按任务变体保留题面，蓝方按风险维度选择技能来源，最终采用则取决于整套技能在同题上的实测表现。
 
@@ -10,7 +10,7 @@
 
 - [3.1 Motivation](latex/sections/motivation.tex) 从科研失误引出可复用技能。
 - [3.2 Overall Framework](latex/sections/overall-framework.tex) 用[图 3.1](latex/figures/skill-evolution.pdf)介绍整轮红蓝对抗。
-- [3.3 Adaptive Red–Blue Skill Evolution](latex/sections/iteration.tex) 给出红方归因审查、[蓝方分维继承与整版选版](latex/sections/blue-selection.tex)和[两组实测案例](latex/sections/selection-example.tex)。[图 3.2](latex/figures/skill-inheritance.pdf)用增强提示配置第 2 轮的分维成绩重建四步继承路径。图中的 v12 使用整套复测成绩。
+- [3.3 Red–Blue Teaming for Skill Evolution](latex/sections/iteration.tex) 给出红方归因审查、[蓝方分维继承与整版选版](latex/sections/blue-selection.tex)和[两组实测案例](latex/sections/selection-example.tex)。[图 3.2](latex/figures/skill-inheritance.pdf)用增强提示配置第 2 轮的分维成绩重建四步继承路径。图中的 v12 使用整套复测成绩。
 
 两张图均附 TikZ 源码。数值和适用条件见[选版记录](evidence/selection.md)。保留了[第 3.1 节](pdf/motivation.pdf)和[第 3.1–3.2 节](pdf/motivation-and-framework.pdf)的早期审阅稿。
 

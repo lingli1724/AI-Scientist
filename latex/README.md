@@ -1,12 +1,12 @@
 # AI Scientist technical report
 
-The five-page excerpt contains Sections 3.1, *Motivation*, 3.2, *Overall Framework*, and 3.3, *Adaptive Red–Blue Skill Evolution*. The bibliography is local to the excerpt.
+The five-page excerpt from *Adversarial RSI for Trustworthy AI Scientists* contains Sections 3.1, *Motivation*, 3.2, *Overall Framework*, and 3.3, *Red–Blue Teaming for Skill Evolution*. The bibliography is local to the excerpt.
 
 ## Build
 
 Run `make` in this directory with a TeX Live installation that includes pdfLaTeX, BibTeX, New TX, fix-cm, amsmath, amssymb, microtype, geometry, multicol, graphicx, caption, fancyhdr, natbib and hyperref. The result is `build/main.pdf`. The Makefile sets a project-local TEXMFHOME by default to avoid conflicting user package versions. On Overleaf, select `main.tex` and pdfLaTeX.
 
-- `sections/motivation.tex` contains the original four paragraphs of Section 3.1.
+- `sections/motivation.tex` introduces adversarial recursive self-improvement at the level of the skill bank.
 - `sections/overall-framework.tex` describes task search, skill revision and selection. It also contains the caption for Figure 3.1.
 - `sections/iteration.tex` introduces the red and blue algorithms and describes how an editor abstracts a procedure from evidence.
 - `sections/blue-selection.tex` defines candidate comparison, per-dimension source updates, early stopping, eligibility and fallback.

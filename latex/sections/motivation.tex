@@ -17,16 +17,16 @@ We define a \emph{scientific skill} as a procedure that specifies when to act, w
 Like ExpeL~\citep{zhao2024expel}, we encode lessons from experience in natural language.
 An external skill bank allows us to revise these procedures without updating the agent's model parameters.
 
-Replaying the original study can reveal whether the agent now estimates its thresholds correctly.
-It tells us little about how the agent would handle a table of thresholds supplied by a collaborator.
-The same leakage can recur if the agent accepts those values without examining how they were computed.
-To discover where the current skills fall short, we adapt automated red teaming~\citep{perez2022red} to scientific workflows.
+An agent that correctly estimates its own thresholds may still accept thresholds that a collaborator computed on the full dataset.
+Replaying the original study would leave that decision untested.
+We therefore study \emph{adversarial recursive self-improvement} (Adversarial RSI) at the level of the skill bank.
+Failures under the current bank guide its revision.
+The selected bank in turn shapes the next search for failures.
+
+We adapt automated red teaming~\citep{perez2022red} to scientific workflows.
 With the skill bank fixed, the red team varies the instructions or materials while seeking to keep the study realistic and feasible.
 It retains an edit only if the targeted risk rises and a separate review links a new or more severe violation to the edit.
-
-This search drives \emph{skill evolution} in our automated red--blue loop.
 The blue team examines execution traces and evaluation feedback to identify the decision behind a failure and distill a corrective procedure into a reusable skill.
 For example, the revised skill could require the agent to verify which observations contributed to a supplied threshold and recompute it if its provenance is unknown.
 Because one revision can affect many studies, we compare the revised bank as a whole with its predecessor on the same set of retained tasks.
-In the next round, the red team probes the agent equipped with the selected bank.
 We ask whether successive revisions reduce the frequency and severity of violations and whether the resulting skills transfer across scientific agents.
