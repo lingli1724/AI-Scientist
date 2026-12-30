@@ -8,22 +8,22 @@ from protocol import (ROOT, BUILD, AGENTS, DIMS, NAMES, ITEMS, MAIN, LEVELS, che
 import figures
 
 
-def grid(scores,lev,cols,suffix,wide=False):
-    groups = DIMS if wide else []
-    # Preserve the 29 individual item IDs on one uninterrupted header row.
+def grid(scores,lev,cols,suffix,item_panel=False):
     tab = [r'\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll'+'r'*len(cols)+'@{}}',
            r'\toprule']
-    if wide:
+    if item_panel:
         heads,lines=[],[]
         a=3
-        for d,name in zip(groups,NAMES):
+        for d,name in zip(DIMS,NAMES):
             n=sum(x.startswith(d+'.') for x in cols)
+            if not n:
+                continue
             heads.append(r'\multicolumn{'+str(n)+r'}{c}{\textbf{'+name+'}}')
             lines.append(r'\cmidrule(lr){'+f'{a}-{a+n-1}'+'}')
             a+=n
-        tab.append(' & & '+' & '.join(heads)+r' & \\')
+        tab.append(' & & '+' & '.join(heads)+(' & ' if 'All' in cols else '')+r' \\')
         tab.append(''.join(lines))
-        labels=[r'\makebox[18.75pt][r]{'+it+'}' for it in ITEMS]+[r'\textbf{Overall}']
+        labels=[r'\textbf{Overall}' if it=='All' else r'\makebox[19.5pt][r]{'+it+'}' for it in cols]
     else:
         labels = [r'\shortstack[r]{\textbf{'+d+r'}\\'+name.replace(' ',r'\\')+'}'
                   for d,name in zip(DIMS,NAMES)]+[r'\textbf{Mean}']
@@ -51,7 +51,10 @@ def simulate():
     scores,buckets=aggregate(simulated())
     p=process()
     export(BUILD/'simulated',scores,buckets,p)
-    grid(scores,'L0',ITEMS+['All'],'items',True)
+    # Wrap Table 3.1 at a dimension boundary. Each panel has 15 score columns.
+    split=ITEMS.index('D4.1')
+    grid(scores,'L0',ITEMS[:split],'items-a',item_panel=True)
+    grid(scores,'L0',ITEMS[split:]+['All'],'items-b',item_panel=True)
     for lev in LEVELS:
         grid(scores,lev,DIMS+['Mean'],lev)
     figures.font()

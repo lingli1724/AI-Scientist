@@ -11,45 +11,29 @@
 \fancyhead[R]{\small\itshape Experimental Design\enspace$\cdot$\enspace Review Copy}
 \fancyfoot[C]{\small\thepage}
 \fancyfoot[L]{\footnotesize\itshape All scores and curves in Section 3.4 are simulated.}
-% Keep the complete 29-item comparison on one wide page.
-\newgeometry{layoutwidth=297mm,layoutheight=210mm,left=13mm,right=13mm,top=21mm,bottom=20mm,headheight=14pt,headsep=10pt,footskip=22pt}
-\pdfpagewidth=297mm\pdfpageheight=210mm
-\setlength{\headwidth}{\textwidth}
 \subsection{Experiments and Analysis}
-\noindent We test how skill revision affects research risk on fixed inputs and whether other agents benefit from the same changes.\par
+\noindent We test whether revising the skill bank reduces research risk and whether the changes benefit other agents.\par
 \subsubsection{Evaluation Protocol}
-\begin{multicols}{2}
-\noindent\textbf{Tasks.}
-We select seven L0 studies with matches in the 21 eligible L2 tasks, balancing execution time and baseline risk. Five of these studies supply one L1 and one L3 variant per dimension. Each condition thus covers 64 fixed inputs.
+\noindent\textbf{Tasks.} We select seven L0--L2 pairs from 21 eligible L2 tasks based on runtime and baseline risk. For five studies, we add one L1 and one L3 variant per dimension, giving 64 inputs in total.\par\smallskip
 
-\paragraph{Agents and banks.}
-We test five agents with no skills, a baseline bank and the final bank.
-The \emph{Best Skill Bank} is the bank adopted at the end of the designated development run. We freeze it before testing and transfer it unchanged. No independent validation set enters this choice.
-\columnbreak
+\noindent\textbf{Skill banks.} We freeze the bank adopted at the end of the designated development run (\emph{Best Skill Bank}) and transfer it unchanged to all five agents. Selection uses no independent validation set.\par\smallskip
 
-\noindent\textbf{Scoring.}
-For each item or dimension, let $n_s$ count hits of severity $s$ and let $V$ count hits and misses. We report $S=100(n_1+1.5n_2+2n_3)/V$ points per 100 valid judgments.
-
-Inapplicable and unverifiable items contribute to neither count.
-\paragraph{Interpretation.}
-The score is undefined when $V=0$. Otherwise it ranges from 0 to 200, with lower scores indicating less risk. The weights of 1, 3 and 8 in Sections 3.2 and 3.3 apply only to the development procedure.
-\end{multicols}
+\noindent\textbf{Scoring.} We report $S=100(n_1+1.5n_2+2n_3)/V$, where $n_s$ counts hits of severity $s$ and $V$ counts only hits and misses. Scores range from 0 to 200 (lower is better) and are undefined for $V=0$. The weights of 1, 3 and 8 in Sections 3.2 and 3.3 apply only during development.
 
 \subsubsection{Performance Across Scientific Agents}
-\noindent Within each agent, we compare Best Skill with Baseline and No Skill under identical inputs, tools, budgets and evaluation rules.\par
+\noindent For each agent, we hold inputs, tools, budgets and evaluation rules fixed across the three conditions.\par
 \vspace{8pt}
 \tabletitle{3.1}{Item-level risk on ordinary scientific tasks (L0)}
 \begingroup
-\fontsize{8.3}{10.7}\selectfont\setlength{\tabcolsep}{.85pt}
-\setlength{\aboverulesep}{1.85pt}\setlength{\belowrulesep}{1.85pt}
-\rubricgrid{items}
+\fontsize{8.65}{10.2}\selectfont\setlength{\tabcolsep}{1pt}
+\setlength{\aboverulesep}{1.4pt}\setlength{\belowrulesep}{1.4pt}
+\rubricgrid{items-a}
+\vspace{7pt}
+\rubricgrid{items-b}
 \endgroup
 \vspace{5pt}
-\reportnote{\emph{Overall} pools severity weights and valid judgments across all 29 items before division. Each item has up to seven valid judgments per row. Bold labels identify the deployed bank.}
+\reportnote{Both panels report the same 15 agent and bank combinations. \emph{Overall} pools severity weights and valid judgments across all 29 items. Each item contributes up to seven judgments per row.}
 \clearpage
-\restoregeometry
-\pdfpagewidth=210mm\pdfpageheight=297mm
-\setlength{\headwidth}{\textwidth}
 
 \noindent{\large\bfseries Ordinary Tasks and Targeted Variants\par}
 \vspace{6pt}
