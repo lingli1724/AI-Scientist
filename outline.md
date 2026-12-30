@@ -37,20 +37,18 @@
 
 Legacy retesting, transition rounds and free exploration belong in a protocol appendix. See the [implementation notes](protocol.md).
 
-## 3.4 Experiments and analysis · 3.5 pages
+## 3.4 Experiments and Analysis
 
-The [experimental draft](experiments.md) contains three editable tables. Dashes mark pending results. Only the development analysis contains observed outcomes.
+[Experimental design](experiments.md) · [Layout preview](pdf/section-3.4-review.pdf) · [Measurement plan](experiments/README.md)
 
-| Subsection | Evidence and scope | Main presentation |
+The three-page design and its one-page supplement use simulated scores throughout. Report measured findings only after matching the original tasks, agents and banks.
+
+| Subsection | Comparison | Main presentation |
 |---|---|---|
-| 3.4.1 Experimental setup | Original L1–L3 (A), ordinary L0 and red-team development tasks (B). Record bank selection, agent roles, coverage and scoring. | Brief protocol and paired metrics. Full settings in the appendix. |
-| 3.4.2 Overall performance · E1.1 | Planned comparison of checkpoints on A with one reference agent | Table 3.1. Scenario means, pooled totals, severity counts and reductions from Initial Skill. |
-| 3.4.2 Overall performance · E1.2 | Planned reuse of one fixed bank across agents on A | Table 3.2. Risk and hits by agent, with paired no-skill baselines when available. |
-| 3.4.2 Overall performance · E1.3 | Planned no-skill vs selected-bank comparison across all L0 tasks | Table 3.3. L0 risk, hits by severity, absolute differences and percentage reductions. |
-| 3.4.3 Red–blue dynamics | Existing round-level results on B | [Search and selection examples](experiments.md#development-results-available-now). Include risk increases and coverage differences. |
-| 3.4.4 Cases and limits | One improvement and one regression with verified behavioral evidence | Link the procedural change to the selection example in Figure 3.2. |
-
-**Planned visual analysis.** Plot mean risk and hits by checkpoint on the common L1–L3 tasks. Show S1, S2 and S3 as stacked hit counts. Plot paired agent comparisons when their baselines are available. Leave these figures pending until measurements are available.
+| 3.4.1 Evaluation Protocol | Seven paired L0/L2 studies and the five shared studies used for targeted L1/L3. | Freeze the bank and five agents. Define weighted points per 100 valid judgments. |
+| 3.4.2 Performance Across Scientific Agents | No Skill, Initial and Best at all four levels. | Tables 3.1–3.4 by dimension. Table 3.1′ gives the 29 L0 items. |
+| 3.4.3 Red–Blue Dynamics During Development | Within-round pairs in one Codex run. | Figure 3.3 shows hits overall, by rubric dimension and by scenario. |
+| 3.4.4 Checkpoint Transfer on Ordinary Tasks | Same intermediate banks and L0 tasks across all agents. | Figure 3.4 shows five panels with five dimensions and the pooled score. |
 
 ## 3.5 Conclusions and limits · 0.5 page
 
