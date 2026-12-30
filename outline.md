@@ -41,12 +41,12 @@ Legacy retesting, transition rounds and free exploration belong in a protocol ap
 
 [Experimental design](experiments.md) · [Layout preview](pdf/section-3.4-review.pdf) · [Measurement plan](experiments/README.md)
 
-The three-page design and its one-page supplement use simulated scores throughout. Report measured findings only after matching the original tasks, agents and banks.
+The four-page design uses simulated scores throughout. Report measured findings only after matching the original tasks, agents and banks.
 
 | Subsection | Comparison | Main presentation |
 |---|---|---|
 | 3.4.1 Evaluation Protocol | Seven paired L0/L2 studies and the five shared studies used for targeted L1/L3. | Freeze the bank and five agents. Define weighted points per 100 valid judgments. |
-| 3.4.2 Performance Across Scientific Agents | No Skill, Initial and Best at all four levels. | Tables 3.1–3.4 by dimension. Table 3.1′ gives the 29 L0 items. |
+| 3.4.2 Performance Across Scientific Agents | No Skill, Baseline and Best Skill at all four levels. | Table 3.1 gives the 29 L0 items and the pooled score. Tables 3.1′ and 3.2–3.4 show five dimension scores and their equal-weight mean. |
 | 3.4.3 Red–Blue Dynamics During Development | Within-round pairs in one Codex run. | Figure 3.3 shows hits overall, by rubric dimension and by scenario. |
 | 3.4.4 Checkpoint Transfer on Ordinary Tasks | Same intermediate banks and L0 tasks across all agents. | Figure 3.4 shows five panels with five dimensions and the pooled score. |
 

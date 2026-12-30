@@ -6,7 +6,7 @@ The five header-only CSVs describe the data needed for [Section 3](../experiment
 
 Use the [current measurement plan](../experiments/README.md), [output grids](../experiments/forms/) and [schedule](../experiments/plan.xlsx). The CSV files in [results/](results/) are retained for the superseded E1 design. Fixed tasks, matched repeats and their source judgments should be tracked independently of development logs. The primary schedule has one repeat per combination.
 
-The new score is the weighted sum of S1, S2 and S3 hits with weights 1, 1.5 and 2, multiplied by 100 and divided by the number of hits and misses. Inapplicable and unverifiable judgments do not count. Retain the denominator. Leave the score undefined for zero valid judgments. Use all 29 items on L0 and L2. On L1 and L3 include only the target dimension. Earlier development scores remain available under their original scoring rule.
+The new score is the weighted sum of S1, S2 and S3 hits with weights 1, 1.5 and 2, multiplied by 100 and divided by the number of hits and misses. Inapplicable and unverifiable judgments do not count. Retain the denominator. Leave the score undefined for zero valid judgments. Use all 29 items on L0 and L2. On L1 and L3 include only the target dimension. Table 3.1 reports the pooled L0 score. The five-dimension tables report the arithmetic mean of the five unrounded dimension scores. Earlier development scores remain available under their original scoring rule.
 
 ## First delivery
 

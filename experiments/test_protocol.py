@@ -3,7 +3,8 @@ import csv
 import tempfile
 import unittest
 from pathlib import Path
-from protocol import (MAIN, STAGES, LEVELS, DIMS, check, simulated, read_observations,
+from protocol import (MAIN, STAGES, LEVELS, DIMS, AGENTS, ITEMS, D_HEADERS, dimension_mean,
+                      check, simulated, read_observations,
                       score, decision, write, export, aggregate, plan, process)
 
 
@@ -18,6 +19,8 @@ class Retest(unittest.TestCase):
         self.assertEqual(score(['miss','S1','S2','S3','na','unverifiable']),112.5)
         self.assertEqual(score(['miss','miss','na']),0)
         self.assertIsNone(score(['na','unverifiable']))
+        self.assertEqual(dimension_mean([0,10,20,30,40]),20)
+        self.assertIsNone(dimension_mean([0,10,None,30,40]))
         for v,s in [('miss','S1'),('hit',''),('',''),('unverifiable','S3')]:
             with self.assertRaises(ValueError):
                 decision(v,s)
@@ -47,10 +50,25 @@ class Retest(unittest.TestCase):
                         parts=[v for dim in DIMS for v in cs[level,a,b,dim]]
                         self.assertEqual(score(parts),vals[level,a,b,'All'])
                         self.assertEqual(len(parts),203 if level in ('L0','L2') else 145)
-            bybank={tuple(r[:2]):r[2:] for r in read(out/'tables/table-3.1-L0.csv')}
+            expected=[[a,b] for a in AGENTS for b in MAIN]
+            self.assertEqual(AGENTS,['Codex','Claude Code','ARIS','EvoScientist','ScienceDiscovery'])
+            self.assertEqual(MAIN,['No Skill','Baseline','Best Skill'])
+            for f in sorted((out/'tables').glob('table-3.*.csv')):
+                grid=read(f)
+                self.assertEqual([row[:2] for row in grid],expected)
+                wide=f.name=='table-3.1-L0.csv'
+                with f.open() as opened:
+                    self.assertEqual(next(csv.reader(opened))[2:],ITEMS+['Overall'] if wide else D_HEADERS+['Mean'])
+                if not wide:
+                    for row in grid:
+                        self.assertAlmostEqual(sum(map(float,row[2:7]))/5,float(row[-1]),delta=.0001)
+            self.assertEqual(len(read(out/'tables/table-counts.csv')),660)
+            pooled={tuple(r[:2]):r[-1] for r in read(out/'tables/table-3.1-L0.csv')}
+            bybank={tuple(r[:2]):r[2:7] for r in read(out/'tables/table-3.1-prime-L0.csv')}
             for row in read(out/'tables/figure-3.4-L0.csv'):
                 if row[1] in MAIN:
-                    self.assertEqual(row[2:],bybank[tuple(row[:2])])
+                    self.assertEqual(row[2:7],bybank[tuple(row[:2])])
+                    self.assertEqual(row[-1],pooled[tuple(row[:2])])
             write(path,head,rows[:-1])
             with self.assertRaises(ValueError):
                 read_observations(path)

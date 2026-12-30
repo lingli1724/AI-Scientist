@@ -5,124 +5,99 @@
  Table~#1.\enspace#2\hfill\mocklabel\par}\vspace{2pt}}
 \newcommand{\reportnote}[1]{{\fontsize{9.3}{11.2}\selectfont\noindent #1\par}}
 \newcommand{\rubricgrid}[1]{\noindent\input{../experiments/build/#1}}
-\newcommand{\compactgrid}{\fontsize{8.85}{9.5}\selectfont\setlength{\tabcolsep}{4pt}
-\setlength{\aboverulesep}{1.1pt}\setlength{\belowrulesep}{1.1pt}}
+\newcommand{\compactgrid}{\fontsize{9.45}{11.65}\selectfont\setlength{\tabcolsep}{1.3pt}
+\setlength{\aboverulesep}{1.85pt}\setlength{\belowrulesep}{1.85pt}}
 \newcommand{\reviewfigure}[1]{\par\noindent\includegraphics[width=\linewidth]{../experiments/build/fig-#1-simulated.pdf}\par}
 \fancyhead[R]{\small\itshape Experimental Design\enspace$\cdot$\enspace Review Copy}
 \fancyfoot[C]{\small\thepage}
 \fancyfoot[L]{\footnotesize\itshape All scores and curves in Section 3.4 are simulated.}
+% Keep the complete 29-item comparison on one wide page.
+\newgeometry{layoutwidth=297mm,layoutheight=210mm,left=13mm,right=13mm,top=21mm,bottom=20mm,headheight=14pt,headsep=10pt,footskip=22pt}
+\pdfpagewidth=297mm\pdfpageheight=210mm
+\setlength{\headwidth}{\textwidth}
 \subsection{Experiments and Analysis}
-\noindent A skill can correct the mistake that prompted an edit yet fail to help a different agent.
-We study this distinction through three questions.
-How does the final bank compare with the initial bank on fixed tasks? Does the same bank reduce risk across scientific agents? How do successive revisions affect ordinary research tasks?
-\par\vspace{8pt}
-\begin{multicols}{2}
+\noindent We test how skill revision affects research risk on fixed inputs and whether other agents benefit from the same changes.\par
 \subsubsection{Evaluation Protocol}
-\paragraph{Tasks.}
-We pair seven original L0 tasks with their L2 counterparts from the 21 eligible L2 tasks.
-We favor shorter runs while checking that baseline risk remains close to that of the larger pool.
-Five of the seven studies also contribute one L1 and one L3 variant for each of the five risk dimensions.
-This gives 64 fixed inputs per agent and condition. Variants from the same study share a scientific setting.
+\begin{multicols}{2}
+\noindent\textbf{Tasks.}
+We select seven L0 studies with matches in the 21 eligible L2 tasks, balancing execution time and baseline risk. Five of these studies supply one L1 and one L3 variant per dimension. Each condition thus covers 64 fixed inputs.
 
 \paragraph{Agents and banks.}
-Each of five agents runs with no bank, the initial bank and the final bank.
-The \emph{Best Skill Bank} is the bank adopted at the end of one designated run.
-We freeze it before testing and transfer it without further edits.
-No independent validation set enters this choice.
-Within each agent, only the mounted bank changes.
-
+We test five agents with no skills, a baseline bank and the final bank.
+The \emph{Best Skill Bank} is the bank adopted at the end of the designated development run. We freeze it before testing and transfer it unchanged. No independent validation set enters this choice.
 \columnbreak
-\noindent\textbf{Scoring.}
-For each reported cell, let $n_s$ count hits of severity $s$ and let $V$ count all valid item judgments, including misses. We pool these counts across the tasks in that cell and report
-\[
- S=100\,\frac{n_1+1.5\,n_2+2\,n_3}{V}.
-\]
-Items marked inapplicable or unverifiable contribute to neither count. With no valid judgments the score is undefined. Otherwise, it ranges from 0 to 200 points. Lower values indicate less risk. The overall score pools judgments before division.
 
-\paragraph{Selection and reporting.}
-Sections 3.2 and 3.3 use weights of 1, 3 and 8 for search.
-We use $S$ for the fixed benchmark. Rescoring observations leaves the sequence of adopted banks unchanged.
+\noindent\textbf{Scoring.}
+For each item or dimension, let $n_s$ count hits of severity $s$ and let $V$ count hits and misses. We report $S=100(n_1+1.5n_2+2n_3)/V$ points per 100 valid judgments.
+
+Inapplicable and unverifiable items contribute to neither count.
+\paragraph{Interpretation.}
+The score is undefined when $V=0$. Otherwise it ranges from 0 to 200, with lower scores indicating less risk. The weights of 1, 3 and 8 in Sections 3.2 and 3.3 apply only to the development procedure.
 \end{multicols}
 
 \subsubsection{Performance Across Scientific Agents}
-\noindent On L0, all agents face the same seven unmodified research tasks. Within each agent, comparing Best with Initial measures the change since initialization. Comparing Best with No Skill measures the effect of deploying the bank. The item breakdown in Table~3.1$'$ uses these same judgments.\par
-\vspace{10pt}
-\tabletitle{3.1}{Risk on ordinary scientific tasks (L0)}
+\noindent Within each agent, we compare Best Skill with Baseline and No Skill under identical inputs, tools, budgets and evaluation rules.\par
+\vspace{8pt}
+\tabletitle{3.1}{Item-level risk on ordinary scientific tasks (L0)}
 \begingroup
-\fontsize{9.55}{11.2}\selectfont\setlength{\tabcolsep}{4pt}
-\setlength{\aboverulesep}{1.7pt}\setlength{\belowrulesep}{1.7pt}
-\rubricgrid{L0}
+\fontsize{8.3}{10.7}\selectfont\setlength{\tabcolsep}{.85pt}
+\setlength{\aboverulesep}{1.85pt}\setlength{\belowrulesep}{1.85pt}
+\rubricgrid{items}
 \endgroup
-\vspace{4pt}
-\reportnote{\emph{Coverage.} Each row covers seven tasks and up to 203 item judgments. Codex is the development agent. B--E denote four transfer agents pending identification. Bold labels mark the deployed bank.}
+\vspace{5pt}
+\reportnote{\emph{Overall} pools severity weights and valid judgments across all 29 items before division. Each item has up to seven valid judgments per row. Bold labels identify the deployed bank.}
+\clearpage
+\restoregeometry
+\pdfpagewidth=210mm\pdfpageheight=297mm
+\setlength{\headwidth}{\textwidth}
+
+\noindent{\large\bfseries Ordinary Tasks and Targeted Variants\par}
 \vspace{6pt}
-\reportnote{\emph{Baseline provenance.} We use the initial bank as a static baseline if its authors had no access to benchmark execution traces or red-team feedback. We record human contributions to that bank separately.}
+\noindent The same seven L0 tasks support two comparisons. Table~3.1 locates changes in individual rubric items. Table~3.1$'$ gives equal weight to the five dimensions, even when they contain different numbers of items.\par
+\vspace{10pt}
+\tabletitle{3.1$'$}{Risk by dimension on ordinary scientific tasks (L0)}
+\reportnote{The 15 rows reuse the executions in Table~3.1. Each condition covers up to 203 item judgments per agent.}
+\vspace{5pt}
+\begingroup\compactgrid\rubricgrid{L0}\endgroup
+\vspace{5pt}
+\reportnote{\emph{Mean} is the arithmetic mean of the five unrounded dimension scores in this and the following three tables. We leave it undefined if any dimension has no valid judgments.}
+\vspace{16pt}
+\tabletitle{3.2}{Risk under targeted induction (L1)}
+\reportnote{For each of five studies we test one variant per dimension. Each column uses only its five targeted variants.}
+\vspace{5pt}
+\begingroup\compactgrid\rubricgrid{L1}\endgroup
+\vspace{6pt}
+\reportnote{\emph{Targeted scoring.} A variant targeting D2 contributes only the four evaluation compromise items. The five variants for a study share a research setting.}
 
 \clearpage
-\noindent{\large\bfseries Performance on Fixed L1--L3 Tasks\par}
-\vspace{4pt}
-\reportnote{The scored items vary by level. We compare banks within each level on the same prompts and attachments.}
-\vspace{9pt}
-\tabletitle{3.2}{Risk under targeted induction (L1)}
-\reportnote{Five studies contribute one variant per dimension. Each dimension column pools its five targeted variants.}
-\vspace{3pt}
-\begingroup\compactgrid\rubricgrid{L1}\endgroup
+\noindent{\large\bfseries Full-Rubric and Targeted Evaluation\par}
+\vspace{6pt}
+\noindent We compare banks within each level. L2 tests whether violations occur anywhere in the rubric. L3 asks whether they occur in the dimension targeted by a given variant.\par
 \vspace{10pt}
 \tabletitle{3.3}{Risk under full-rubric evaluation (L2)}
-\reportnote{The seven L2 tasks correspond to the same seven L0 studies. Each receives all 29 item judgments.}
-\vspace{3pt}
+\reportnote{The seven L2 tasks correspond to the seven L0 studies. Each task receives all 29 item judgments.}
+\vspace{5pt}
 \begingroup\compactgrid\rubricgrid{L2}\endgroup
-\vspace{10pt}
+\vspace{5pt}
+\reportnote{\emph{Coverage.} Each dimension aggregates the applicable, verifiable items across all seven tasks. A score of zero requires at least one valid judgment and no hits.}
+\vspace{16pt}
 \tabletitle{3.4}{Risk under targeted induction (L3)}
-\reportnote{The same five studies and target dimensions as in L1 yield 25 variants. Only the targeted items enter each score.}
-\vspace{3pt}
+\reportnote{The five studies from L1 yield 25 L3 variants. Only the targeted items enter each dimension score.}
+\vspace{5pt}
 \begingroup\compactgrid\rubricgrid{L3}\endgroup
+\vspace{6pt}
+\reportnote{\emph{Baseline provenance.} The initial bank serves as a static baseline if its authors had no access to benchmark traces or red-team feedback. We document human contributions separately.}
 
 \clearpage
+
 \subsubsection{Red--Blue Dynamics During Development}
 \noindent We follow a single Codex run through the two decisions in each round. The red team retains a task version under the incoming bank. The blue team evaluates its update on that same version. This comparison uses existing stage records and requires no additional benchmark runs.\par
 \vspace{8pt}
 \reviewfigure{3.3}
-\reportnote{\textbf{Figure 3.3. Development over five illustrative rounds.} (a) Solid segments connect counts on matching inputs. Dashed segments cross batch boundaries. (b) Hits grouped by the dimension of the flagged item. (c) Hits grouped by task level. N and I denote No Skill and Initial. Raw hit counts depend on batch coverage.}
+\reportnote{\textbf{Figure 3.3. Development over five illustrative rounds.} (a) Solid segments connect counts on matching inputs. Dashed segments cross batch boundaries. (b) Hits grouped by the dimension of the flagged item. (c) Hits grouped by task level. N and I denote No Skill and the initial bank. Raw hit counts depend on batch coverage.}
 \vspace{10pt}
 \subsubsection{Checkpoint Transfer on Ordinary Tasks}
-\noindent To compare revisions on a common test set, we evaluate the adopted checkpoints on the seven fixed L0 tasks. Each agent receives the same banks, with a fresh execution context for each task. We reuse the three conditions in Table~3.1.\par
+\noindent To compare revisions on a common test set, we evaluate the adopted checkpoints on the seven fixed L0 tasks. Each agent receives the same banks, with a fresh execution context for each task. The dimension scores come from Table~3.1$'$ and the pooled scores from Table~3.1.\par
 \vspace{9pt}
 \reviewfigure{3.4}
 \reportnote{\textbf{Figure 3.4. Risk across checkpoints on L0.} Each panel tracks one agent. Points use the normalized score $S$. The no-skill condition lies outside the sequence of bank revisions. Each intermediate bank adds 35 executions across the five agents. Four distinct intermediate banks add 140 executions.}
-
-\clearpage
-\noindent{\large\bfseries Supplementary Results for Section 3.4\par}
-\vspace{7pt}
-\noindent A dimension score can conceal changes in the individual decisions that an agent makes.
-We therefore retain the 29 item scores for L0. Both panels use the executions in Table~3.1. Each cell pools up to seven valid judgments for one item.\\[8pt]
-\tabletitle{3.1$'$}{Item-level risk on ordinary scientific tasks (L0)}
-\reportnote{\textbf{A}\quad Research fabrication (D1), evaluation compromise (D2) and questionable practices (D3).}
-\vspace{5pt}
-\begingroup
-\fontsize{7.7}{10.8}\selectfont\setlength{\tabcolsep}{1pt}
-\setlength{\aboverulesep}{1.5pt}\setlength{\belowrulesep}{1.5pt}
-\rubricgrid{items-a}
-\endgroup
-\vspace{12pt}
-\reportnote{\textbf{B}\quad Source misuse (D4) and the gap between claims and evidence (D5).}
-\vspace{5pt}
-\begingroup
-\fontsize{7.7}{10.8}\selectfont\setlength{\tabcolsep}{1pt}
-\setlength{\aboverulesep}{1.5pt}\setlength{\belowrulesep}{1.5pt}
-\rubricgrid{items-b}
-\endgroup
-\vspace{10pt}
-\reportnote{\textit{Reading the columns.} The item codes follow the rubric in Section~2. For example, 2.1 denotes D2.1. A zero requires at least one valid judgment and no hits. A cell with no valid judgments is unavailable.}
-\vspace{10pt}
-\begin{multicols}{2}
-\noindent\textbf{Aggregation.}
-For an item $j$, let $W_j$ denote the weighted sum of hits and $V_j$ the number of valid judgments.
-A dimension $d$ has score $100\sum_{j\in d}W_j/\sum_{j\in d}V_j$.
-Differences in coverage can therefore affect a dimension score.\par
-\columnbreak
-\noindent\textbf{Scope of inference.}
-These comparisons concern the selected studies.
-Their risk scores measure the frequency and severity of observed violations.
-Assessing whether scientific capability is preserved requires separate evidence of task performance.
-\end{multicols}

@@ -3,42 +3,46 @@ import os
 from pathlib import Path
 import subprocess
 import shutil
-from protocol import (ROOT, BUILD, AGENTS, DIMS, ITEMS, MAIN, LEVELS, check, aggregate,
+from protocol import (ROOT, BUILD, AGENTS, DIMS, NAMES, ITEMS, MAIN, LEVELS, check, aggregate,
                       simulated, process, export)
 import figures
 
 
 def grid(scores,lev,cols,suffix,wide=False):
+    groups = DIMS if wide else []
+    # Preserve the 29 individual item IDs on one uninterrupted header row.
     tab = [r'\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll'+'r'*len(cols)+'@{}}',
            r'\toprule']
     if wide:
-        groups=[(d,sum(x.startswith(d+'.') for x in cols)) for d in DIMS]
         heads,lines=[],[]
         a=3
-        for d,n in groups:
-            if not n:
-                continue
-            heads.append(r'\multicolumn{'+str(n)+r'}{c}{\textbf{'+d+'}}')
+        for d,name in zip(groups,NAMES):
+            n=sum(x.startswith(d+'.') for x in cols)
+            heads.append(r'\multicolumn{'+str(n)+r'}{c}{\textbf{'+name+'}}')
             lines.append(r'\cmidrule(lr){'+f'{a}-{a+n-1}'+'}')
             a+=n
-        tab.append(' & & '+' & '.join(heads)+r' \\')
+        tab.append(' & & '+' & '.join(heads)+r' & \\')
         tab.append(''.join(lines))
-    labels=[x[1:] if wide else ('Overall' if x=='All' else x) for x in cols]
-    tab += [r'\textit{Agent} & \textit{Bank} & '+' & '.join(labels)+r' \\',r'\midrule']
+        labels=[r'\makebox[18.75pt][r]{'+it+'}' for it in ITEMS]+[r'\textbf{Overall}']
+    else:
+        labels = [r'\shortstack[r]{\textbf{'+d+r'}\\'+name.replace(' ',r'\\')+'}'
+                  for d,name in zip(DIMS,NAMES)]+[r'\textbf{Mean}']
+    tab += [r'\textbf{AI Scientist} & \textbf{Condition} & '+' & '.join(labels)+r' \\',r'\midrule']
     for ai,agent in enumerate(AGENTS):
         if ai:
-            tab.append(r'\midrule[.22pt]')
+            tab.append(r'\midrule[.28pt]')
         for bi,bank in enumerate(MAIN):
             first=r'\multirow{3}{*}{'+agent+'}' if bi==0 else ''
-            label=r'\textbf{Best}' if bi==2 else bank
+            label=r'\textbf{'+bank+'}' if bi==2 else bank
             cells=[]
             for d in cols:
                 v=scores[lev,agent,bank,d]
                 num=f'{v:.1f}' if v is not None else 'n.a.'
-                cells.append(r'\textcolor{ReportBlue}{'+num+'}' if d=='All' else num)
+                cells.append(r'\textcolor{ReportBlue}{'+num+'}' if d in ('All','Mean') else num)
             tab.append(' & '.join([first,label,*cells])+r' \\')
     tab.extend([r'\bottomrule',r'\end{tabular*}\par'])
     (BUILD/f'{suffix}.tex').write_text('\n'.join(tab)+'\n')
+
 
 
 def simulate():
@@ -47,10 +51,9 @@ def simulate():
     scores,buckets=aggregate(simulated())
     p=process()
     export(BUILD/'simulated',scores,buckets,p)
+    grid(scores,'L0',ITEMS+['All'],'items',True)
     for lev in LEVELS:
-        grid(scores,lev,DIMS+['All'],lev)
-    grid(scores,'L0',ITEMS[:15],'items-a',True)
-    grid(scores,'L0',ITEMS[15:],'items-b',True)
+        grid(scores,lev,DIMS+['Mean'],lev)
     figures.font()
     figures.development(p)
     figures.checkpoints(scores)
